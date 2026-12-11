@@ -1,0 +1,1491 @@
+﻿<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beheer &amp; OER-Check · Fontys Studiegids 2026–2027 (W &amp; ME)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root {
+    --purple: #663366;
+    --purple-dark: #4b234b;
+    --magenta: #e5007d;
+    --bg: #f6f4f8;
+    --surface: #ffffff;
+    --surface-alt: #f9f7fb;
+    --border: #e4dce8;
+    --text: #1f1b24;
+    --muted: #655d6e;
+    --ok: #15803d;
+    --warn: #b45309;
+    --err: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  header {
+    background: linear-gradient(135deg, var(--purple-dark), var(--purple) 60%, #7d2f6f);
+    color: #fff; padding: 14px 22px; position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 3px 14px rgba(45,15,45,0.2);
+  }
+  .head-row { max-width: 1320px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .brand h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+  .brand small { opacity: 0.85; font-size: 12px; }
+  .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .seg { display: inline-flex; background: rgba(255,255,255,0.16); padding: 3px; border-radius: 999px; }
+  .seg button { border: none; background: transparent; color: #fff; font-weight: 700; font-size: 12px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+  .seg button.active { background: #fff; color: var(--purple-dark); }
+  .btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; font-size: 12.5px; padding: 7px 13px; border-radius: 8px; cursor: pointer; transition: all .14s; }
+  .btn:hover { border-color: var(--magenta); color: var(--magenta); }
+  .btn-primary { background: var(--magenta); color: #fff; border-color: var(--magenta); }
+  .btn-primary:hover { background: #c5006b; color: #fff; }
+  .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.24); color: #fff; border-color: #fff; }
+  .tabs { max-width: 1320px; margin: 16px auto 0; padding: 0 20px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab-btn { border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-weight: 700; font-size: 13px; padding: 9px 16px; border-radius: 10px 10px 0 0; cursor: pointer; border-bottom: none; }
+  .tab-btn.active { background: var(--surface); color: var(--purple); border-color: var(--purple); box-shadow: inset 0 3px 0 var(--magenta); }
+  main { max-width: 1320px; margin: 0 auto 40px; padding: 0 20px; }
+  .panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 0 12px 12px 12px; padding: 18px; box-shadow: 0 2px 10px rgba(31,27,36,0.04); }
+  .panel.active { display: block; }
+  .split { display: grid; grid-template-columns: 310px 1fr; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+  .course-list { max-height: 70vh; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .course-item { text-align: left; width: 100%; border: 1px solid transparent; background: transparent; padding: 8px 10px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .course-item:hover { background: rgba(102,51,102,0.07); }
+  .course-item.active { background: #fff; border-color: var(--purple); box-shadow: 0 1px 4px rgba(102,51,102,0.12); }
+  .dot-mod { width: 8px; height: 8px; border-radius: 50%; background: var(--magenta); display: inline-block; flex-shrink: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  label.fld { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  input[type=text], input[type=number], textarea, select {
+    width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 13px; color: var(--text); background: #fff;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--magenta); box-shadow: 0 0 0 3px rgba(229,0,125,0.12); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 8px; text-align: left; vertical-align: middle; }
+  th { background: var(--surface-alt); font-size: 11.5px; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+  .b-ok { background: rgba(22,163,74,0.14); color: var(--ok); }
+  .b-warn { background: rgba(217,119,6,0.15); color: var(--warn); }
+  .b-err { background: rgba(220,38,38,0.12); color: var(--err); }
+  .b-info { background: rgba(102,51,102,0.12); color: var(--purple); }
+  .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0; }
+  .kpi { padding: 12px 14px; border-radius: 10px; background: var(--surface-alt); border: 1px solid var(--border); }
+  .kpi .v { font-size: 22px; font-weight: 800; color: var(--purple); }
+  .kpi .l { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .dropzone { border: 2px dashed rgba(102,51,102,0.35); border-radius: 12px; padding: 22px; text-align: center; background: var(--surface-alt); cursor: pointer; transition: all .15s; }
+  .dropzone:hover { border-color: var(--magenta); background: rgba(229,0,125,0.04); }
+  .sched-cell { min-width: 68px; text-align: center; padding: 4px !important; }
+  .sched-btn { width: 100%; border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: 6px; padding: 5px 4px; font-size: 11px; font-weight: 800; cursor: pointer; transition: all .12s; }
+  .sched-btn:hover { border-color: var(--magenta); transform: scale(1.03); }
+  .sched-btn.s-reg { background: rgba(22,163,74,0.14); border-color: rgba(22,163,74,0.4); color: #15803d; }
+  .sched-btn.s-res { background: rgba(229,0,125,0.11); border-color: rgba(229,0,125,0.35); color: #b80063; }
+  .sched-btn.s-any { background: rgba(102,51,102,0.12); border-color: rgba(102,51,102,0.35); color: var(--purple); }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--purple-dark); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 99; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <div class="brand">
+      <h1>Fontys Studiegids 2026–2027 · Beheer &amp; OER-Check</h1>
+      <small>Lokaal bewerkingsdocument voor curriculumverantwoordelijke (geen programmeerkennis nodig)</small>
+    </div>
+    <div class="head-actions">
+      <div class="seg">
+        <button id="btnProgNl" class="active" onclick="setProg('nl')">NL · Werktuigbouwkunde (W)</button>
+        <button id="btnProgEn" onclick="setProg('en')">EN · Mechanical Engineering (ME)</button>
+      </div>
+      <button class="btn btn-primary" onclick="switchTab('export')">Exporteer wijzigingen (<span id="modCountBadge">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" data-tab="courses" onclick="switchTab('courses')">1. Vakken &amp; Leerdoelen</button>
+  <button class="tab-btn" data-tab="coordinators" onclick="switchTab('coordinators')">2. Coördinatoren &amp; Docenten</button>
+  <button class="tab-btn" data-tab="schedule" onclick="switchTab('schedule')">3. Toetsschema (Q1–Q9)</button>
+  <button class="tab-btn" data-tab="oer" onclick="switchTab('oer')">4. OER / TER PDF-Check</button>
+  <button class="tab-btn" data-tab="export" onclick="switchTab('export')">5. Exporteer voor update</button>
+</div>
+
+<main>
+  <!-- TAB 1: VAKKEN & LEERDOELEN -->
+  <section id="tab-courses" class="panel active">
+    <div class="split">
+      <div>
+        <input type="text" id="courseSearch" placeholder="Zoek op vakcode, naam of semester..." oninput="renderCourseList()" style="margin-bottom:8px;" />
+        <div id="courseList" class="course-list"></div>
+      </div>
+      <div id="courseEditorWrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: COORDINATOREN -->
+  <section id="tab-coordinators" class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+      <input type="text" id="coordSearch" placeholder="Filter coördinatoren op vakcode, vaknaam of docent..." oninput="renderCoordTable()" style="max-width:380px;" />
+      <button class="btn btn-primary" onclick="addCoordRow()">+ Nieuwe coördinator toevoegen</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr><th>Vakcode</th><th>Kort</th><th>Vaknaam</th><th>Coördinator / Docent</th><th>E-mail</th><th style="width:60px;"></th></tr>
+        </thead>
+        <tbody id="coordTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 3: TOETSSCHEMA -->
+  <section id="tab-schedule" class="panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <div>
+        <h3 style="margin:0; color:var(--purple);">Toetsschema per periode (Q1–Q9)</h3>
+        <small style="color:var(--muted);">Klik op een vakje om te wisselen tussen <strong>—</strong>, <strong style="color:#15803d;">Regulier</strong>, <strong style="color:#b80063;">Herkansing</strong> en <strong style="color:var(--purple);">* (doorlopend)</strong>. De periode-tellers hieronder rekenen automatisch mee.</small>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <select id="schedSemFilter" onchange="renderScheduleTab()" style="width:auto;">
+          <option value="ALL">Alle semesters (S1–S4)</option>
+          <option value="S1">Semester 1 (J1)</option>
+          <option value="S2">Semester 2 (J1)</option>
+          <option value="S3">Semester 3 (J2)</option>
+          <option value="S4">Semester 4 (J2)</option>
+        </select>
+        <select id="schedPeriodFilter" onchange="renderScheduleTab()" style="width:auto;">
+          <option value="ALL">Alle periodes (Q1–Q9)</option>
+          <option value="Q1">Alleen Q1</option><option value="Q2">Alleen Q2</option><option value="Q3">Alleen Q3</option><option value="Q4">Alleen Q4</option>
+          <option value="Q5">Alleen Q5</option><option value="Q6">Alleen Q6</option><option value="Q7">Alleen Q7</option><option value="Q8">Alleen Q8</option><option value="Q9">Alleen Q9</option>
+        </select>
+        <input type="text" id="schedSearch" placeholder="Zoek toets of vak..." oninput="renderScheduleTab()" style="width:200px;" />
+      </div>
+    </div>
+    <div id="schedPeriodKpis" class="kpi-row" style="grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));"></div>
+    <details style="margin:0 0 12px; padding:10px 14px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border);">
+      <summary style="cursor:pointer; font-weight:800; font-size:13px; color:var(--purple);">📥 Importeer / Exporteer toetsprogramma (Excel / CSV)</summary>
+      <div style="margin-top:10px; font-size:12.5px; color:var(--muted);">
+        Upload een <code>.csv</code>-bestand of plak direct een tabel uit Excel (kolommen: <code>Toetscode</code> gevolgd door <code>Q1</code> t/m <code>Q9</code> met waarden zoals <em>Regulier/Reg/R</em>, <em>Herkansing/Herk/H</em>, <em>*</em> of leeg).
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0;">
+        <button class="btn" onclick="downloadCurrentScheduleCsv()">⬇ Download huidige toetsschema (.csv voor Excel)</button>
+        <button class="btn" onclick="document.getElementById('schedCsvFile').click()">📄 Kies CSV-bestand</button>
+        <input type="file" id="schedCsvFile" accept=".csv,.tsv,.txt" style="display:none;" onchange="handleSchedCsvFile(this.files[0])" />
+      </div>
+      <textarea id="schedImportPaste" rows="4" placeholder="Of plak hier direct rijen uit Excel (bijv. WACM2T1&#9;Herk&#9;Herk&#9;Reg&#9;Herk)..."></textarea>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn btn-primary" onclick="previewScheduleImport()">Voorvertoning bekijken</button>
+        <button class="btn" onclick="document.getElementById('schedImportPaste').value=''; document.getElementById('schedImportPreview').innerHTML='';">Wissen</button>
+      </div>
+      <div id="schedImportPreview" style="margin-top:10px;"></div>
+    </details>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Sem</th>
+            <th>Vak / Deeltoets</th>
+            <th>Toetsvorm</th>
+            <th class="sched-cell">Q1</th><th class="sched-cell">Q2</th><th class="sched-cell">Q3</th><th class="sched-cell">Q4</th>
+            <th class="sched-cell">Q5</th><th class="sched-cell">Q6</th><th class="sched-cell">Q7</th><th class="sched-cell">Q8</th><th class="sched-cell">Q9</th>
+          </tr>
+        </thead>
+        <tbody id="schedTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TAB 4: OER PDF CHECK -->
+  <section id="tab-oer" class="panel">
+    <h3 style="margin:0 0 6px; color:var(--purple);">Controleer de studiegids tegen de huidige OER / TER (PDF)</h3>
+    <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+      Upload de PDF van de vastgestelde OER/TER. Deze tool leest de tekst lokaal in je browser (er wordt niets verstuurd) en controleert of alle vakcodes, EC's en deeltoetscodes van de geselecteerde opleiding (<strong id="oerProgLabel">NL · W</strong>) overeenkomen.
+    </p>
+    <div class="dropzone" onclick="document.getElementById('oerPdfInput').click()">
+      <input type="file" id="oerPdfInput" accept=".pdf" style="display:none;" onchange="handleOerPdfUpload(this.files[0])" />
+      <div style="font-weight:800; color:var(--purple); font-size:14px;">📄 Klik hier om een OER / TER PDF te kiezen</div>
+      <div id="oerFileStatus" style="font-size:12px; color:var(--muted); margin-top:4px;">Ondersteunt zowel NL (W) als EN (ME) OER/TER PDF-documenten</div>
+    </div>
+    <details style="margin-top:10px;">
+      <summary style="cursor:pointer; font-size:12px; font-weight:700; color:var(--muted);">Offline of lukt PDF inlezen niet? Plak hier handmatig tekst uit de OER-PDF</summary>
+      <textarea id="oerManualText" rows="5" placeholder="Plak hier tekst uit de OER/TER PDF..." style="margin-top:8px;"></textarea>
+      <button class="btn" style="margin-top:6px;" onclick="runOerCheck(document.getElementById('oerManualText').value, 'Geplakte tekst')">Start controle op geplakte tekst</button>
+    </details>
+    <div id="oerResultsWrap" style="margin-top:16px;"></div>
+  </section>
+
+  <!-- TAB 4: EXPORT -->
+  <section id="tab-export" class="panel">
+    <h3 style="margin:0 0 6px; color:var(--purple);">Exporteer gewijzigde gegevens voor update van de studiegids</h3>
+    <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
+      Zodra je klaar bent met aanpassen (en eventueel de OER-check hebt gedraaid), download je hieronder het wijzigingenbestand. Geef dat bestand aan mij (Antigravity), dan werk ik de interactieve studiegids én GitHub Pages direct en foutloos bij.
+    </p>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+      <button class="btn btn-primary" onclick="downloadExportJson()">⬇ Download studiegids-wijzigingen.json</button>
+      <button class="btn" onclick="document.getElementById('importJsonInput').click()">📂 Laad eerdere JSON-export</button>
+      <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="handleImportJson(this.files[0])" />
+      <button class="btn" onclick="copyDiffSummary()">📋 Kopieer samenvatting van wijzigingen</button>
+      <button class="btn" onclick="resetAllEdits()" style="color:var(--err);">↺ Reset alle aanpassingen</button>
+    </div>
+    <div id="diffSummaryWrap"></div>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+// ===== INGEBEDDE OORSPRONKELIJKE DATA UIT DE STUDIEGIDS 2026-2027 =====
+const COURSES_NL = [
+  // ================= JAAR 1 · SEMESTER 1 (W1 · 30 EC · 10 eenheden) =================
+  { id:"PP1", code:"WEPP1", shortCode:"PP1", name:"Introproject Werktuigbouwkunde", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1"], domain:"PP", ec:2,
+    description:"Introductie in de verschillende domeinen van werktuigbouwkunde via teamgericht prototypen, brainstormen en samenwerken aan een werkend prototype.",
+    finalGrade:"WEPP1P = BEH",
+    subtests:[{ code:"WEPP1P", short:"PP1P", name:"Introproject", form:"Portfolio assessment", minReq:"BEH", reg:"Nee", schedule:{Q1:"Regulier",Q2:"Herkansing",Q3:"Herkansing",Q4:"Herkansing"} }],
+    learningGoals:[
+      "Effectief bijdragen als individu binnen een team aan het realiseren van een werkend prototype.",
+      "Een project op duidelijke wijze presenteren met behulp van een poster.",
+      "Effectief brainstormen binnen een groep en omgaan met druk, problemen en blokkades.",
+      "Inzicht ontwikkelen in persoonlijke kwaliteiten voor goede samenwerking en professioneel overleggen."
+    ],
+    coordinator:{name:"Glaser, Joris", email:"j.glaser@fontys.nl"}
+  },
+  { id:"CAD", code:"WBCAD", shortCode:"CAD", name:"CAD & tekenen", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"CM", ec:3,
+    description:"Ontwerpen en documenteren met CAD-software (Siemens NX): volledig geconstrainte schetsen, 3D-modellen, assemblages, plaatwerkontwerp en 2D technische tekeningen volgens normen.",
+    finalGrade:"CAD-1 & CAD-2 = BEH",
+    subtests:[
+      { code:"WBCADP1", short:"CAD-1", name:"CAD-1", form:"Vaardigheidstoets", minReq:"BEH", reg:"Nee", schedule:{Q1:"Regulier",Q2:"Herkansing",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WBCADP2", short:"CAD-2", name:"CAD-2", form:"Vaardigheidstoets", minReq:"BEH", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Een ontwerp maken in Siemens NX met volledig gedefinieerde (geconstrainte) schetsen en diverse features.",
+      "Technische tekeningen genereren met meerdere aanzichten, doorsneden, projecties en schroefdraadweergaven.",
+      "NX-onderdelen assembleren tot een complete machine en plaatwerk ontwerpen in CAD.",
+      "Maten, passingen, ruwheid en plaatsing correct berekenen, herkennen en op 2D-tekeningen plaatsen."
+    ],
+    coordinator:{name:"Witteman, Willem", email:"w.witteman@fontys.nl"}
+  },
+  { id:"PP2", code:"WCPP2", shortCode:"PP2", name:"Project & professionalisering 2", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"PP", ec:5,
+    description:"Ontwikkeling van ontwerp-, onderzoeks-, rapportage- en communicatievaardigheden via een methodisch groepsproject ('proof of concept') en workshops over ethiek, creativiteit en IEEE-refereren.",
+    finalGrade:"WCPP2P ≥ 5,5 (+ T1 & T2 = BEH)",
+    subtests:[
+      { code:"WCPP2P", short:"PP2P", name:"Project 2", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q2:"Regulier",Q4:"Herkansing"} },
+      { code:"WCPP2T1", short:"PP2T1", name:"Professionalisering 2 deel 1", form:"Portfolio assessment", minReq:"BEH (aanw. plicht)", reg:"Nee", schedule:{Q1:"Regulier",Q2:"Herkansing",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WCPP2T2", short:"PP2T2", name:"Professionalisering 2 deel 2", form:"Portfolio assessment", minReq:"BEH (aanw. plicht)", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Een concept ontwerpen, valideren en demonstreren in een werkend 'proof of concept'.",
+      "Een projectplan opstellen met fasering, werkpakketten, oplevermatrix en onderbouwde ontwerpkeuzes.",
+      "Reflecteren op ingenieursethiek, besluitvorming en creativiteitsmethoden.",
+      "Een technisch rapport schrijven volgens richtlijnen inclusief IEEE-referenties en het werk verdedigen."
+    ],
+    coordinator:{name:"Gerwen, van Johan", email:"j.vangerwen@fontys.nl"}
+  },
+  { id:"PPE", code:"WCPPE", shortCode:"PPE", name:"Professionalisering Engels", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"PP", ec:1,
+    description:"Reeks workshops gericht op professioneel communiceren in het Engels binnen het eigen vakgebied, inclusief technische woordenschat, formeel e-mailcontact en het lezen en schrijven van Engelstalige technische teksten.",
+    finalGrade:"WCPPET = BEH",
+    subtests:[{ code:"WCPPET", short:"PPET", name:"Technisch Engels", form:"Portfolio assessment", minReq:"BEH", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }],
+    learningGoals:[
+      "In Engelstalige technische schriftelijke en digitale bronnen informatie opzoeken, ordenen en beoordelen.",
+      "Formeel contact in het Engels onderhouden via e-mail.",
+      "Strategieën toepassen voor het uitbreiden van Engelse grammatica- en vakwoordenschatkennis.",
+      "In het Engels een informatieve tekst schrijven over een technisch onderwerp."
+    ],
+    coordinator:{name:"Kemp, Serana", email:"serana.kemp@fontys.nl"}
+  },
+  { id:"RGT", code:"WBRGT", shortCode:"RGT", name:"RGT ondersteuning", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"PP", ec:1,
+    description:"Beroepsoriëntatie en studievaardigheidsbegeleiding (Resultaatgericht Toetsen / beroepsbeeld van de werktuigbouwkundig ingenieur) in het eerste semester.",
+    finalGrade:"WBRGTP = BEH",
+    subtests:[{ code:"WBRGTP", short:"RGTP", name:"Beroepsoriëntatie", form:"Portfolio assessment", minReq:"BEH (aanw. plicht)", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }],
+    learningGoals:[
+      "Oriënteren op het beroepenveld en de rollen van een werktuigbouwkundig ingenieur.",
+      "Reflecteren op eigen studievoortgang, studievaardigheden en leerdoelen."
+    ],
+    coordinator:{name:"Amelsvoort, van Marieke", email:"m.vanamelsvoort@fontys.nl"}
+  },
+  { id:"WI1", code:"WCWI1", shortCode:"WI1", name:"Basis wiskunde", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"WI", ec:5,
+    description:"Fundamentele wiskunde voor engineering: algebra, functies, goniometrie, wisselspanningssignalen, differentiëren en optimalisatievraagstukken.",
+    finalGrade:"(WI1T1 + WI1T2) / 2",
+    calc:{type:"avg2", inputs:[{id:"WI1T1",min:5.5},{id:"WI1T2",min:5.5}], passFinal:5.5},
+    subtests:[
+      { code:"WCWI1T1", short:"WI1T1", name:"Basis wiskunde T1", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Regulier",Q2:"Herkansing",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WCWI1T2", short:"WI1T2", name:"Basis wiskunde T2", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Algebraïsche rekenregels toepassen en werken met veelterm-, rationale, exponentiële, logaritmische en machtsfuncties.",
+      "Eigenschappen van functies bepalen (snijpunten, domein, bereik, extrema, asymptoten) en vergelijkingen oplossen.",
+      "Goniometrische berekeningen en vergelijkingen uitvoeren en wisselspanningssignalen analyseren.",
+      "Differentiatietechnieken toepassen op standaard- en samengestelde functies en optimalisatievraagstukken oplossen."
+    ],
+    coordinator:{name:"Frieke, Ernie", email:"e.frieke@fontys.nl"}
+  },
+  { id:"CM1", code:"WCCM1", shortCode:"CM1", name:"Statica", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"CM", ec:3,
+    description:"Fundamentele principes van statica op 2D- en 3D-constructies: krachten, momenten, vrijlichaamsdiagrammen (FBD), evenwichtsvergelijkingen, interne belastingen (N, D, M), wrijving en zwaartepunt.",
+    finalGrade:"(CM1T1 + CM1T2) / 2 ≥ 5,5",
+    calc:{type:"avg2", inputs:[{id:"CM1T1",min:4.5},{id:"CM1T2",min:4.5}], passFinal:5.5},
+    subtests:[
+      { code:"WCCM1T1", short:"CM1T1", name:"Statica T1", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q1:"Regulier",Q2:"Herkansing",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WCCM1T2", short:"CM1T2", name:"Statica T2", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Kracht, moment en verdeelde belasting berekenen in 2D- en 3D-situaties en vrijlichaamsdiagrammen (FBD) opstellen.",
+      "Evenwichtsvergelijkingen opstellen en oplegreacties van statisch bepaalde constructies bepalen.",
+      "Twee-kracht elementen herkennen, wrijvingskrachten berekenen en samengestelde constructies opsplitsen.",
+      "Interne belastingen (normaalkracht-, dwarskracht- en momentenlijnen) en zwaartepunten berekenen."
+    ],
+    coordinator:{name:"Sonnemans, Peter", email:"p.sonnemans@fontys.nl"}
+  },
+  { id:"EP1", code:"WEEP1", shortCode:"EP1", name:"Inleiding energietechniek", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"EP", ec:3,
+    description:"Basisprincipes van stromingsleer en thermodynamica: snelheden, debieten, drukbegrippen, energievergelijking, rendementen, ideale gaswet en de Eerste Hoofdwet voor open en gesloten systemen.",
+    finalGrade:"(EP1T1 + EP1T2) / 2 (+ EP1P = BEH)",
+    calc:{type:"avg2", inputs:[{id:"EP1T1",min:5.5},{id:"EP1T2",min:5.5}], passFinal:5.5, extraPass:["EP1P"]},
+    subtests:[
+      { code:"WEEP1P", short:"EP1P", name:"Practicum Energietechniek", form:"Portfolio assessment", minReq:"BEH", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WEEP1T1", short:"EP1T1", name:"Inleiding stromingsleer", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Regulier",Q2:"Herkansing",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WEEP1T2", short:"EP1T2", name:"Inleiding warmteleer", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Stroomsnelheid, massastroom, volumestroom en druk in stilstaande en stationair stromende vloeistoffen berekenen.",
+      "Verschillende drukbegrippen (absoluut, relatief, statisch, dynamisch, hydrostatisch, stagnatie) onderscheiden.",
+      "Rendementen van pomp/motor- en turbine/generatorcombinaties berekenen.",
+      "De Eerste Hoofdwet, ideale gaswet en thermodynamische processen (isobaar, isochoor, isotherm, isentropisch, polytroop, adiabatisch) toepassen."
+    ],
+    coordinator:{name:"Heiden, van der Pieter", email:"p.vanderheiden@fontys.nl"}
+  },
+  { id:"PPR", code:"WCPPR", shortCode:"PPR", name:"Practicum productie", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"PM", ec:2,
+    description:"Praktische productievaardigheden met conventionele en CNC-draai-/freesmachines, plaatbewerking, CNC-kanten, lassen (elektrode, MIG/MAG, TIG) en dimensionele controle.",
+    finalGrade:"WCPPR1 & WCPPR2 = BEH",
+    subtests:[
+      { code:"WCPPR1", short:"PPR1", name:"Productiepracticum-1", form:"Vaardigheidstoets", minReq:"BEH", reg:"Nee", schedule:{Q1:"Regulier",Q2:"Herkansing",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WCPPR2", short:"PPR2", name:"Productiepracticum-2", form:"Vaardigheidstoets", minReq:"BEH", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Een gedraaid en gefreesd werkstuk vervaardigen op basis van werkvoorbereiding en programmeren met CAD/CAM.",
+      "Uitslagberekeningen uitvoeren voor plaatwerk, plaatwerk vervaardigen en buigingen uitvoeren op een CNC-kantbank.",
+      "Lasprocessen uitvoeren (elektrode, MIG/MAG en TIG) en maatvoering controleren met de juiste meetinstrumenten."
+    ],
+    coordinator:{name:"Rutjens, Eric", email:"e.rutjens@fontys.nl"}
+  },
+  { id:"PM1", code:"WEPM1", shortCode:"PM1", name:"Basismodule engineering materialen en productietechnieken", year:1, phase:"Propedeuse", semester:"S1", quarters:["Q1","Q2"], domain:"PM", ec:5,
+    description:"Introductie in materiaalkunde, mechanische beproeving en productietechnieken: kristalstructuren, microstructuren, metalen en keramieken, binaire fasediagrammen en practicumverslaglegging.",
+    finalGrade:"(PM1T1 + PM1T2) / 2 (+ PM1P = BEH)",
+    calc:{type:"avg2", inputs:[{id:"PM1T1",min:5.5},{id:"PM1T2",min:5.5}], passFinal:5.5, extraPass:["PM1P"]},
+    subtests:[
+      { code:"WEPM1P", short:"PM1P", name:"Practicum Materiaalkunde", form:"Verslag", minReq:"BEH", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WEPM1T1", short:"PM1T1", name:"PM1T1", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Regulier",Q2:"Herkansing",Q3:"Herkansing",Q4:"Herkansing"} },
+      { code:"WEPM1T2", short:"PM1T2", name:"PM1T2", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Regulier",Q3:"Herkansing",Q4:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Kennis verwerven over productietechnieken en mechanische proeven op metaalmonsters uitvoeren en analyseren.",
+      "Bouwstenen van materie, kristalstructuren en de invloed van microstructuren op eigenschappen uitleggen.",
+      "Eigenschappen en toepassingen van metalen en keramieken vergelijken en materiaaleigenschappen berekenen uit testen.",
+      "Legeringen definiëren en het binaire fasediagram gebruiken om fasevorming en eigenschappen te verklaren."
+    ],
+    coordinator:{name:"Ridder, Marcel", email:"m.ridder@fontys.nl"}
+  },
+
+  // ================= JAAR 1 · SEMESTER 2 (W2 · 30 EC · 6 eenheden) =================
+  { id:"CM2", code:"WACM2", shortCode:"CM2", name:"Sterkteleer", year:1, phase:"Propedeuse", semester:"S2", quarters:["Q3","Q4"], domain:"CM", ec:5,
+    description:"Mechanische analyse van constructies onder belasting: traagheidsmomenten, spanningen en vervormingen in statisch bepaalde en onbepaalde constructies, spanningstransformaties, dunwandige drukvaten en knik.",
+    finalGrade:"(CM2T1 + CM2T2) / 2 ≥ 5,5",
+    calc:{type:"avg2", inputs:[{id:"CM2T1",min:4.5},{id:"CM2T2",min:4.5}], passFinal:5.5},
+    subtests:[
+      { code:"WACM2T1", short:"CM2T1", name:"Sterkteleer T1", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Regulier",Q4:"Herkansing"} },
+      { code:"WACM2T2", short:"CM2T2", name:"Sterkteleer T2", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Herkansing",Q4:"Regulier"} }
+    ],
+    learningGoals:[
+      "Het oppervlaktetraagheidsmoment berekenen van samengestelde doorsneden opgebouwd uit basisvormen.",
+      "Spanningen en vervormingen berekenen in statisch bepaalde en statisch onbepaalde constructies.",
+      "Maximale spanningen berekenen met spanningstransformaties en spanningen in dunwandige drukvaten bepalen.",
+      "Kolommen berekenen op knik."
+    ],
+    coordinator:{name:"Sonnemans, Peter", email:"p.sonnemans@fontys.nl"}
+  },
+  { id:"MS", code:"WAMS", shortCode:"MS", name:"Modelvorming en simulatie", year:1, phase:"Propedeuse", semester:"S2", quarters:["Q4"], domain:"MR", ec:4,
+    description:"Modelleren, simuleren en analyseren van 1e- en 2e-orde mechanische, elektrische en thermische dynamische systemen met differentiaalvergelijkingen en MATLAB Simulink.",
+    finalGrade:"WAMSP ≥ 5,5",
+    subtests:[{ code:"WAMSP", short:"MSP", name:"Modelvorming en simulatie", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Herkansing",Q4:"Regulier"} }],
+    learningGoals:[
+      "Een systeemschets opstellen voor 1e- en 2e-orde systemen inclusief begin- en randvoorwaarden.",
+      "Differentiaalvergelijkingen afleiden voor mechanische, elektrische en thermische systemen.",
+      "Dynamische modellen omzetten naar numerieke simulaties in MATLAB Simulink en valideren met metingen.",
+      "Resultaten helder presenteren en communiceren in een technisch verslag volgens richtlijnen."
+    ],
+    coordinator:{name:"Blanken, Thomas", email:"t.blanken@fontys.nl"}
+  },
+  { id:"EP21", code:"WBEP21", shortCode:"EP21", name:"Stromingsleer", year:1, phase:"Propedeuse", semester:"S2", quarters:["Q4"], domain:"EP", ec:3,
+    description:"Analyseren en testen van stromingssystemen: laminaire vs. turbulente stroming, viskeuze stroming, leidingverliezen, pomp- en leidingsystemen, NPSH-analyse en krachten op objecten in stroming.",
+    finalGrade:"WBEP21T ≥ 5,5 (+ EP21P = BEH)",
+    subtests:[
+      { code:"WBEP21P", short:"EP21P", name:"Practicum pompen", form:"Verslag", minReq:"BEH", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Herkansing",Q4:"Regulier"} },
+      { code:"WBEP21T", short:"EP21T", name:"Stromingsleer", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Herkansing",Q4:"Regulier"} }
+    ],
+    learningGoals:[
+      "Meetinstrumenten gebruiken voor druk, debiet, elektrisch verbruik en drukverlies en rendementen berekenen.",
+      "Laminaire en turbulente stromingen onderscheiden en viskeuze stroming in buizen en onder vlakke platen analyseren.",
+      "Energievergelijkingen toepassen op pomp- en leidingsystemen en krachten op objecten in stroming berekenen.",
+      "Een geschikte pomp selecteren op basis van pomp- en leidingkarakteristieken inclusief NPSH-analyse."
+    ],
+    coordinator:{name:"Heiden, van der Pieter", email:"p.vanderheiden@fontys.nl"}
+  },
+  { id:"WI2", code:"WCWI2", shortCode:"WI2", name:"Vervolg wiskunde", year:1, phase:"Propedeuse", semester:"S2", quarters:["Q3","Q4"], domain:"WI", ec:5,
+    description:"Geavanceerde wiskunde voor engineering: complexe getallen, RLC-impedantie, bepaalde en onbepaalde integralen, 1e- en 2e-orde differentiaalvergelijkingen, overdrachtsfuncties en Bode-diagrammen.",
+    finalGrade:"(WI2T1 + WI2T2) / 2",
+    calc:{type:"avg2", inputs:[{id:"WI2T1",min:5.5},{id:"WI2T2",min:5.5}], passFinal:5.5},
+    subtests:[
+      { code:"WCWI2T1", short:"WI2T1", name:"Vervolg wiskunde T1", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Regulier",Q4:"Herkansing"} },
+      { code:"WCWI2T2", short:"WI2T2", name:"Vervolg wiskunde T2", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Herkansing",Q4:"Regulier"} }
+    ],
+    learningGoals:[
+      "Rekenen met complexe getallen, wisselsignalen optellen en complexe impedantie in RLC-schakelingen analyseren.",
+      "Bepaalde en onbepaalde integralen en ingesloten oppervlakten berekenen.",
+      "1e- en 2e-orde differentiaalvergelijkingen classificeren, oplossen en interpreteren voor technische toepassingen.",
+      "Overdrachtsfuncties bepalen, Bode-diagrammen tekenen en de geforceerde respons berekenen."
+    ],
+    coordinator:{name:"Verkruijsse, Shannon", email:"s.verkruijsse@fontys.nl"}
+  },
+  { id:"MR1", code:"WEMR1", shortCode:"MR1", name:"Elektronica, logica en meettechnieken", year:1, phase:"Propedeuse", semester:"S2", quarters:["Q3","Q4"], domain:"MR", ec:5,
+    description:"Basisprincipes van digitale en analoge meet- en regeltechniek: binaire/hexadecimale notaties, Booleaanse algebra, Karnaugh-diagrammen, toestandsdiagrammen, microcontrollers, AD/DA-conversie en analoge schakelingen.",
+    finalGrade:"(MR1T1 + MR1T2) / 2 (+ MR1P = BEH)",
+    calc:{type:"avg2", inputs:[{id:"MR1T1",min:5.5},{id:"MR1T2",min:5.5}], passFinal:5.5, extraPass:["MR1P"]},
+    subtests:[
+      { code:"WEMR1P", short:"MR1P", name:"MR1 Practicum", form:"Portfolio assessment", minReq:"BEH", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Herkansing",Q4:"Regulier"} },
+      { code:"WEMR1T1", short:"MR1T1", name:"MR1 deel 1", form:"Schriftelijke casustoets", minReq:"≥ 5,5", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Regulier",Q4:"Herkansing"} },
+      { code:"WEMR1T2", short:"MR1T2", name:"MR1 deel 2", form:"Schriftelijke casustoets", minReq:"≥ 5,5", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Herkansing",Q4:"Regulier"} }
+    ],
+    learningGoals:[
+      "Werken met binaire/hexadecimale notaties, flowcharts, toestandsdiagrammen en waarheidstabellen.",
+      "Combinatorische schakelingen opzetten en vereenvoudigen met Booleaanse algebra en Karnaugh-diagrammen.",
+      "De werking van microcontrollers en AD/DA-converters beschrijven.",
+      "Eenvoudige analoge systemen beschrijven, meten en berekenen."
+    ],
+    coordinator:{name:"Nas, Hans", email:"h.nas@fontys.nl"}
+  },
+  { id:"PP3", code:"WEPP3", shortCode:"PP3", name:"Project & professionalisering 3", year:1, phase:"Propedeuse", semester:"S2", quarters:["Q3","Q4"], domain:"PP", ec:8,
+    description:"Gestructureerd nieuw productontwikkelingsproces (inclusief octrooi-advies), V-cyclus, Kroonenbergmodel, Kesselringmethode, projectmanagement (Gantt, WBS, QLTC), ethiek, leiderschap en pitchen.",
+    finalGrade:"(PP3P1 + PP3P2) / 2 (+ T1 & T2 = BEH)",
+    calc:{type:"avg2", inputs:[{id:"PP3P1",min:5.5},{id:"PP3P2",min:5.5}], passFinal:5.5, extraPass:["PP3T1","PP3T2"]},
+    subtests:[
+      { code:"WEPP3P1", short:"PP3P1", name:"Project 3 deel 1", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q1:"Herkansing",Q3:"Regulier"} },
+      { code:"WEPP3P2", short:"PP3P2", name:"Project 3 deel 2", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q2:"Herkansing",Q4:"Regulier"} },
+      { code:"WEPP3T1", short:"PP3T1", name:"Professionalisering 3 deel 1", form:"Portfolio assessment", minReq:"BEH (aanw. plicht)", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Regulier",Q4:"Herkansing"} },
+      { code:"WEPP3T2", short:"PP3T2", name:"Professionalisering 3 deel 2", form:"Portfolio assessment", minReq:"BEH (aanw. plicht)", reg:"Nee", schedule:{Q1:"Herkansing",Q2:"Herkansing",Q3:"Herkansing",Q4:"Regulier"} }
+    ],
+    learningGoals:[
+      "Projectmanagementtools toepassen (Gantt-diagram, projectdefinitie, eisenanalyse, WBS, QLTC, teamafspraken).",
+      "Methodisch ontwerpen volgens de V-cyclus, het Kroonenbergmodel en de Kesselringmethode.",
+      "Ethische theorieën, leiderschapsvaardigheden, feedback en overtuigend pitchen toepassen.",
+      "Tussentijdse resultaten professioneel rapporteren en verdedigen binnen een technisch projectteam."
+    ],
+    coordinator:{name:"Gerwen, van Johan", email:"j.vangerwen@fontys.nl"}
+  },
+
+  // ================= JAAR 2 · SEMESTER 3 (W3 · 30 EC · 10 eenheden · strikt 2 kansen, GEEN Q9) =================
+  { id:"EXPO1", code:"EXPO1", shortCode:"EXPO1", name:"Expo 1", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q5"], domain:"PP", ec:3,
+    description:"Multidisciplinair EXPO-project (Engelstalig) in teams van 7 studenten aan een echte opdracht uit de industrie, technische wedstrijd of Fontys Engineering-onderzoek.",
+    finalGrade:"EXPO1P ≥ 5,5",
+    subtests:[{ code:"EXPO1P", short:"EXPO1P", name:"Expo project 1", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q5:"Regulier",Q6:"Herkansing"} }],
+    learningGoals:[
+      "Technische kennis uit de opleiding toepassen om tot een werkend product te komen in een multidisciplinair team.",
+      "Methodisch ontwerpen, onderbouwen met theorie, effectief rapporteren en resultaten verdedigen voor een jury."
+    ],
+    coordinator:{name:"Glaser, Joris", email:"j.glaser@fontys.nl"}
+  },
+  { id:"EXPO2", code:"EXPO2", shortCode:"EXPO2", name:"Expo 2", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q6"], domain:"PP", ec:3,
+    description:"Tweede multidisciplinaire EXPO-project (Engelstalig) in een team van 7 studenten aan een ingenieursopdracht uit het werkveld of onderzoek.",
+    finalGrade:"EXPO2P ≥ 5,5",
+    subtests:[{ code:"EXPO2P", short:"EXPO2P", name:"Expo project 2", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q6:"Regulier",Q7:"Herkansing"} }],
+    learningGoals:[
+      "Technische kennis uit de opleiding toepassen om tot een werkend product te komen in een multidisciplinair team.",
+      "Methodisch ontwerpen, onderbouwen met theorie, effectief rapporteren en resultaten verdedigen voor een jury."
+    ],
+    coordinator:{name:"Glaser, Joris", email:"j.glaser@fontys.nl"}
+  },
+  { id:"WI4", code:"WAWI4", shortCode:"WI4", name:"Ruimtelijke functies", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q5"], domain:"WI", ec:1,
+    description:"Meervoudige calculus en ruimtelijke analyse: 2D- en 3D-functies, partiële afgeleiden, raakvlakken en meervoudige integralen voor volume, massa, zwaartepunt en traagheidsmoment.",
+    finalGrade:"WAWI4T ≥ 5,5",
+    subtests:[{ code:"WAWI4T", short:"WI4T", name:"Ruimtelijke functies", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q5:"Regulier",Q6:"Herkansing"} }],
+    learningGoals:[
+      "Twee- en driedimensionale figuren herkennen en tekenen op basis van vergelijkingen.",
+      "Partiële afgeleiden berekenen ten behoeve van raakvlakken en totale differentiaal.",
+      "2D- en 3D-functies integreren om volume, massa, zwaartepunt en traagheidsmoment te bepalen."
+    ],
+    coordinator:{name:"Evers, Geert-Jan", email:"g.evers@fontys.nl"}
+  },
+  { id:"CM3", code:"WBCM3", shortCode:"CM3", name:"Dynamica", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q5","Q6"], domain:"CM", ec:3,
+    description:"Experimentele en theoretische dynamica van puntmassa's en starre lichamen: meetopstellingen, traagheidsmoment, veerconstanten, wetten van Newton, arbeid-energie, impuls, botsingen en rotatie.",
+    finalGrade:"WBCM3T ≥ 5,5 (+ CM3P = BEH)",
+    subtests:[
+      { code:"WBCM3P", short:"CM3P", name:"Dynamica practicum", form:"Portfolio assessment", minReq:"BEH", reg:"Nee", schedule:{Q6:"Regulier",Q7:"Herkansing"} },
+      { code:"WBCM3T", short:"CM3T", name:"Dynamica", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q6:"Regulier",Q7:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Experimenteel het traagheidsmoment en veerconstanten bepalen, meetopstellingen bouwen en afwijkingen t.o.v. theorie verklaren.",
+      "Kinematica en bewegingsvergelijkingen afleiden voor puntmassa's met Newton en arbeid-energie.",
+      "Vermogen, rendement en botsingen (impulsbehoud) berekenen.",
+      "Kinematica, massatraagheidsmoment en bewegingsvergelijkingen voor starre lichamen bij translatie en rotatie oplossen."
+    ],
+    coordinator:{name:"Os, van Clif", email:"c.vanos@fontys.nl"}
+  },
+  { id:"DG1", code:"WBDG1", shortCode:"DG1", name:"Dynamisch gedrag van systemen", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q6"], domain:"MR", ec:4,
+    description:"Modelleren, valideren en simuleren van dynamische en thermische systemen met MATLAB, Simscape en Simscape Multibody in zowel tijd-, positie- als frequentiedomein.",
+    finalGrade:"WBDG1T ≥ 5,5",
+    subtests:[{ code:"WBDG1T", short:"DG1T", name:"Dynamisch gedrag van systemen", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q6:"Regulier",Q7:"Herkansing"} }],
+    learningGoals:[
+      "Dynamische en thermische Simscape-modellen opbouwen.",
+      "Een statisch probleem analyseren via MATLAB-scripting en ontwerpadviezen formuleren.",
+      "Een mechanisch dynamisch model bouwen, valideren en analyseren in Simscape Multibody (tijd- en frequentiedomein).",
+      "Een thermodynamisch model bouwen, valideren en analyseren in Simscape (tijd- en positiedomein)."
+    ],
+    coordinator:{name:"Evers, Geert-Jan", email:"g.evers@fontys.nl"}
+  },
+  { id:"EP22", code:"WBEP22", shortCode:"EP22", name:"Warmtetransport", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q5"], domain:"EP", ec:3,
+    description:"Fundamentele principes van warmteoverdracht (geleiding, convectie en straling), berekenen van warmtestromen en temperatuurverdelingen, warmtewisselaars en opwarm-/afkoelprocessen.",
+    finalGrade:"WBEP22T ≥ 5,5 (+ EP22P = BEH)",
+    subtests:[
+      { code:"WBEP22P", short:"EP22P", name:"Warmtetransport practicum", form:"Verslag", minReq:"BEH", reg:"Nee", schedule:{Q5:"Regulier",Q6:"Herkansing"} },
+      { code:"WBEP22T", short:"EP22T", name:"Warmtetransport", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q5:"Regulier",Q6:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Inzicht verkrijgen in geleiding, convectie en straling.",
+      "Basisvergelijkingen voor warmtetransport toepassen op warmtestromen en temperatuurverdelingen in constructies.",
+      "Eenvoudige warmtewisselaars en opwarm-/afkoelprocessen van lichamen analyseren."
+    ],
+    coordinator:{name:"Robers, Marloes", email:"m.robers@fontys.nl"}
+  },
+  { id:"PM2", code:"WBPM2", shortCode:"PM2", name:"Materiaalkeuze en warmtebehandelingen in het ontwerpproces", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q5","Q6"], domain:"PM", ec:5,
+    description:"Warmtebehandeling van staal, microstructuuranalyse, Jominy- en Rockwell-testen, CCT-diagrammen, faalmechanismen, kunststoftesten en systematische materiaalkeuze volgens de Ashby-methode.",
+    finalGrade:"(PM2T1 + PM2T2) / 2 ≥ 5,5 (+ P1 & P2 = BEH)",
+    calc:{type:"avg2", inputs:[{id:"PM2T1",min:4.5},{id:"PM2T2",min:4.5}], passFinal:5.5, extraPass:["PM2P1","PM2P2"]},
+    subtests:[
+      { code:"WBPM2P1", short:"PM2P1", name:"PM2 practicum deel 1", form:"Vaardigheidstoets", minReq:"BEH", reg:"Nee", schedule:{Q5:"Regulier",Q6:"Herkansing"} },
+      { code:"WBPM2P2", short:"PM2P2", name:"PM2 practicum deel 2", form:"Vaardigheidstoets", minReq:"BEH", reg:"Nee", schedule:{Q6:"Regulier",Q7:"Herkansing"} },
+      { code:"WBPM2T1", short:"PM2T1", name:"PM2 deel 1", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q5:"Regulier",Q6:"Herkansing"} },
+      { code:"WBPM2T2", short:"PM2T2", name:"PM2 deel 2", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q6:"Regulier",Q7:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Jominy eindafschriktest, Rockwell C-hardheidsmetingen, microscopie (CCT-diagrammen) en kunststoftesten uitvoeren.",
+      "Warmte- en oppervlaktebehandelingen van staal selecteren en onderbouwen.",
+      "Faalmechanismen, slijtage en breuktaaiheid identificeren en componenten herontwerpen met behulp van datasheets.",
+      "Materiaalkeuze voor componenten uitvoeren volgens de Ashby-methode en additive manufacturing specificeren."
+    ],
+    coordinator:{name:"Hutten, Remco", email:"remco.hutten@fontys.nl"}
+  },
+  { id:"WI5", code:"WBWI5", shortCode:"WI5", name:"Lineaire algebra", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q6"], domain:"WI", ec:1,
+    description:"Matrixmethoden voor constructieve analyse en dynamische systemen: matrixbewerkingen, inverse en determinant, lineaire stelsels, stijfheidsmatrices en eigenwaarden/eigenvectoren.",
+    finalGrade:"WBWI5T ≥ 5,5",
+    subtests:[{ code:"WBWI5T", short:"WI5T", name:"Lineaire algebra", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q6:"Regulier",Q7:"Herkansing"} }],
+    learningGoals:[
+      "Matrix- en vectorbewerkingen uitvoeren en inverse, determinant en getransponeerde bepalen.",
+      "Lineaire vergelijkingsstelsels in matrixvorm opstellen en oplossen.",
+      "Stijfheidsmatrices opstellen voor een enkele staaf en een systeem met meerdere elementen.",
+      "1e-orde differentiaalvergelijkingen oplossen met eigenwaarden en eigenvectoren."
+    ],
+    coordinator:{name:"Kroon, Jenny", email:"j.kroon@fontys.nl"}
+  },
+  { id:"MR2", code:"WEMR2", shortCode:"MR2", name:"Meten en regelen", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q5","Q6"], domain:"MR", ec:5,
+    description:"Analyseren, modelleren en ontwerpen van meet- en regelsystemen: elektronische meetgegevens, foutanalyse, blokdiagrammen, overdrachtsfuncties, Laplace-domein, root locus, MATLAB Simulink en P/PID-regelaars (Ziegler-Nichols).",
+    finalGrade:"(MR2T1 + MR2T2) / 2 (+ P1 & P2 = BEH)",
+    calc:{type:"avg2", inputs:[{id:"MR2T1",min:5.5},{id:"MR2T2",min:5.5}], passFinal:5.5, extraPass:["MR2P1","MR2P2"]},
+    subtests:[
+      { code:"WEMR2P1", short:"MR2P1", name:"MR2 practicum deel 1", form:"Portfolio assessment", minReq:"BEH", reg:"Nee", schedule:{Q5:"Regulier",Q6:"Herkansing"} },
+      { code:"WEMR2P2", short:"MR2P2", name:"MR2 practicum deel 2", form:"Portfolio assessment", minReq:"BEH", reg:"Nee", schedule:{Q6:"Regulier",Q7:"Herkansing"} },
+      { code:"WEMR2T1", short:"MR2T1", name:"MR2 deel 1", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q5:"Regulier",Q6:"Herkansing"} },
+      { code:"WEMR2T2", short:"MR2T2", name:"MR2 deel 2", form:"Schriftelijke casustoets", minReq:"≥ 5,5", reg:"Nee", schedule:{Q6:"Regulier",Q7:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Meetgegevens verzamelen met elektronische meetapparatuur, meetkarakteristieken analyseren en totale meetfout berekenen.",
+      "Blokdiagrammen opstellen, overdrachtsfuncties bepalen en systeemgedrag analyseren in tijd- en Laplace-domein.",
+      "Wortelplaatsen (root locus) analyseren en P- en PID-regelaars ontwerpen en instellen (Ziegler-Nichols) in MATLAB Simulink."
+    ],
+    coordinator:{name:"Nas, Hans", email:"h.nas@fontys.nl"}
+  },
+  { id:"PP4", code:"WFPP4", shortCode:"PP4", name:"Project & professionalisering 4", year:2, phase:"Hoofdfase 1", semester:"S3", quarters:["Q5","Q6"], domain:"PP", ec:2,
+    description:"Workshops over klantinterviews, eisenanalyse, technisch schrijven, systeemengineering (FMEA, CE), ethiek en werkveldoriëntatie als voorbereiding op stage en minor.",
+    finalGrade:"WFPP4T1 & WFPP4T2 = BEH",
+    subtests:[
+      { code:"WFPP4T1", short:"PP4T1", name:"Professionalisering 4 deel 1", form:"Portfolio assessment", minReq:"BEH (aanw. plicht)", reg:"Nee", schedule:{Q6:"Regulier",Q7:"Herkansing"} },
+      { code:"WFPP4T2", short:"PP4T2", name:"Professionalisering 4 deel 2", form:"Portfolio assessment", minReq:"BEH (aanw. plicht)", reg:"Nee", schedule:{Q6:"Regulier",Q7:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Klantproblemen diagnosticeren via interviews en vertalen naar schriftelijke eisen.",
+      "Risico's, veiligheid en milieu analyseren met FMEA en de hoofdlijnen van CE-markering begrijpen.",
+      "Ethische dilemma's analyseren met de ethische cyclus en formeel technisch rapporteren.",
+      "Werkveldoriëntatie uitvoeren ter voorbereiding op een onderbouwde stagekeuze."
+    ],
+    coordinator:{name:"Gerwen, van Johan", email:"j.vangerwen@fontys.nl"}
+  },
+
+  // ================= JAAR 2 · SEMESTER 4 (W4 · 30 EC · 8 eenheden · Q9 uitsluitend voor Q8-toetsen) =================
+  { id:"EXPO3", code:"EXPO3", shortCode:"EXPO3", name:"Expo 3", year:2, phase:"Hoofdfase 1", semester:"S4", quarters:["Q7"], domain:"PP", ec:3,
+    description:"Derde multidisciplinaire EXPO-project (Engelstalig) in teams van 7 studenten aan realistische ingenieursopdrachten uit de industrie of onderzoek.",
+    finalGrade:"EXPO3P ≥ 5,5",
+    subtests:[{ code:"EXPO3P", short:"EXPO3P", name:"Expo project 3", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q7:"Regulier",Q8:"Herkansing"} }],
+    learningGoals:[
+      "Technische kennis toepassen om tot een werkend product te komen in een multidisciplinair team.",
+      "Methodisch ontwerpen, onderbouwen met theorie, rapporteren en verdedigen voor een jury."
+    ],
+    coordinator:{name:"Glaser, Joris", email:"j.glaser@fontys.nl"}
+  },
+  { id:"EXPO4", code:"EXPO4", shortCode:"EXPO4", name:"Expo 4", year:2, phase:"Hoofdfase 1", semester:"S4", quarters:["Q8"], domain:"PP", ec:3,
+    description:"Vierde en afsluitende tweedejaars multidisciplinaire EXPO-project (Engelstalig) in een team van 7 studenten.",
+    finalGrade:"EXPO4P ≥ 5,5",
+    subtests:[{ code:"EXPO4P", short:"EXPO4P", name:"Expo project 4", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q8:"Regulier",Q9:"Herkansing"} }],
+    learningGoals:[
+      "Technische kennis toepassen om tot een werkend product te komen in een multidisciplinair team.",
+      "Methodisch ontwerpen, onderbouwen met theorie, rapporteren en verdedigen voor een jury."
+    ],
+    coordinator:{name:"Glaser, Joris", email:"j.glaser@fontys.nl"}
+  },
+  { id:"CM4", code:"WACM4", shortCode:"CM4", name:"Machineonderdelen", year:2, phase:"Hoofdfase 1", semester:"S4", quarters:["Q7","Q8"], domain:"CM", ec:5,
+    description:"Analyseren en dimensioneren van bout- en klinkverbindingen (statisch en vermoeiing), rollagerselectie en levensduur bij variabele belasting, plus FEM pre- en post-processing in cilindrische coördinaten.",
+    finalGrade:"(CM4T1 + CM4T2) / 2 ≥ 5,5 (+ P1, P2, P3 ≥ V)",
+    calc:{type:"avg2", inputs:[{id:"CM4T1",min:4.5},{id:"CM4T2",min:4.5}], passFinal:5.5, extraPass:["CM4P1 (V/G)","CM4P2 (V/G)","CM4P3 (V/G)"]},
+    subtests:[
+      { code:"WACM4P1", short:"CM4P1", name:"Machineonderdelen practicum deel 1", form:"Verslag", minReq:"V (O-V-G)", reg:"Nee", schedule:{Q7:"Regulier",Q8:"Herkansing"} },
+      { code:"WACM4P2", short:"CM4P2", name:"Machineonderdelen practicum deel 2", form:"Vaardigheidstoets", minReq:"V (O-V-G)", reg:"Nee", schedule:{Q8:"Regulier",Q9:"Herkansing"} },
+      { code:"WACM4P3", short:"CM4P3", name:"Machineonderdelen practicum deel 3", form:"Vaardigheidstoets", minReq:"V (O-V-G)", reg:"Nee", schedule:{Q8:"Regulier",Q9:"Herkansing"} },
+      { code:"WACM4T1", short:"CM4T1", name:"Machineonderdelen deel 1", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q7:"Regulier",Q8:"Herkansing"} },
+      { code:"WACM4T2", short:"CM4T2", name:"Machineonderdelen deel 2", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q8:"Regulier",Q9:"Herkansing"} }
+    ],
+    learningGoals:[
+      "FEM pre-processing (randvoorwaarden, materiaaleigenschappen, meshverfijning) en post-processing in cilindrische coördinaten uitvoeren.",
+      "Stijfheid en veiligheidsfactoren berekenen voor statisch en op vermoeiing belaste trek- en afschuifverbindingen.",
+      "Het juiste rollager selecteren en de levensduur berekenen bij constante en cyclisch variabele belasting."
+    ],
+    coordinator:{name:"Buul, van Olaf", email:"o.vanbuul@fontys.nl"}
+  },
+  { id:"DOE", code:"WADOE", shortCode:"DOE", name:"Statistiek & DoE", year:2, phase:"Hoofdfase 1", semester:"S4", quarters:["Q7"], domain:"WI", ec:2,
+    description:"Kansrekening, statistische analyse, hypothesetoetsen, regressie en wekelijkse praktische Design of Experiments (DoE) proeven, optimalisatie en presentaties.",
+    finalGrade:"WADOEP ≥ 5,5",
+    subtests:[{ code:"WADOEP", short:"DOEP", name:"Design of Experiments", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q7:"Regulier",Q8:"Herkansing"} }],
+    learningGoals:[
+      "Een DoE-experiment plannen en ontwerpen met passende factoren, niveaus, replicaties en fractionering.",
+      "Het experiment uitvoeren, foutbronnen benoemen en resultaten statistisch analyseren (significantie, interacties, residuen, uitschieters).",
+      "Bevindingen professioneel presenteren, verdedigen en reflecteren volgens het STARR-principe."
+    ],
+    coordinator:{name:"Kroon, Jenny", email:"j.kroon@fontys.nl"}
+  },
+  { id:"EP3", code:"WBEP3", shortCode:"EP3", name:"Toegepaste thermodynamica", year:2, phase:"Hoofdfase 1", semester:"S4", quarters:["Q7","Q8"], domain:"EP", ec:5,
+    description:"Thermodynamische kringprocessen (Carnot, Stirling, Brayton, Diesel, Rankine), warmtepompen, compressoren, log(p)-h / T-s / h-s / p-V diagrammen, COP, isentropisch rendement, CCPP en CHP.",
+    finalGrade:"(EP3T1 + EP3T2) / 2 ≥ 5,5 (+ EP3P = BEH)",
+    calc:{type:"avg2", inputs:[{id:"EP3T1",min:4.5},{id:"EP3T2",min:4.5}], passFinal:5.5, extraPass:["EP3P"]},
+    subtests:[
+      { code:"WBEP3P", short:"EP3P", name:"Toegepaste thermo practicum", form:"Verslag", minReq:"BEH", reg:"Nee", schedule:{Q8:"Regulier",Q9:"Herkansing"} },
+      { code:"WBEP3T1", short:"EP3T1", name:"Toegepaste thermo deel 1", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q7:"Regulier",Q8:"Herkansing"} },
+      { code:"WBEP3T2", short:"EP3T2", name:"Toegepaste thermo deel 2", form:"Schriftelijke kennistoets", minReq:"≥ 4,5 (OER comp.)", reg:"Ja", schedule:{Q8:"Regulier",Q9:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Gedrag van een warmtepomp vertalen naar een log(p)-h diagram, COP bepalen en compressormetingen uitvoeren.",
+      "Eerste en Tweede Hoofdwet toepassen op open/gesloten systemen en toestanden documenteren in T-s, p-V, h-s en log(p)-h diagrammen.",
+      "Carnot-, Stirling-, Brayton-, Diesel- en Rankine-cycli analyseren inclusief isentropisch rendement, oververhitting, recuperatie en smoring.",
+      "Structuur en werking beschrijven van koelinstallaties, stoom-/gasturbines, CCPP en WKK (CHP)."
+    ],
+    coordinator:{name:"Heiden, van der Pieter", email:"p.vanderheiden@fontys.nl"}
+  },
+  { id:"PM3", code:"WCPM3", shortCode:"PM3", name:"Omvormtechniek en AM", year:2, phase:"Hoofdfase 1", semester:"S4", quarters:["Q7","Q8"], domain:"PM", ec:4,
+    description:"Digitale productie (CAD/CAM in Siemens NX, CNC, 3D-printen inclusief metaal) en omvormtechniek (stuiken, extruderen, dieptrekken, walsen, gladtrekken, ware spanning-rekkrommen en krachten).",
+    finalGrade:"(PM3T1 + PM3T2) / 2 (+ P1 & P2 ≥ V)",
+    calc:{type:"avg2", inputs:[{id:"PM3T1",min:5.5},{id:"PM3T2",min:5.5}], passFinal:5.5, extraPass:["PM3P1 (V/G)","PM3P2 (V/G)"]},
+    subtests:[
+      { code:"WCPM3P1", short:"PM3P1", name:"Omvormen practicum", form:"Vaardigheidstoets", minReq:"V (O-V-G)", reg:"Nee", schedule:{Q8:"Regulier",Q9:"Herkansing"} },
+      { code:"WCPM3P2", short:"PM3P2", name:"3D print practicum", form:"Vaardigheidstoets", minReq:"V (O-V-G)", reg:"Nee", schedule:{Q7:"Regulier",Q8:"Herkansing"} },
+      { code:"WCPM3T1", short:"PM3T1", name:"PM3 deel 1", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q7:"Regulier",Q8:"Herkansing"} },
+      { code:"WCPM3T2", short:"PM3T2", name:"PM3 deel 2", form:"Schriftelijke kennistoets", minReq:"≥ 5,5", reg:"Ja", schedule:{Q8:"Regulier",Q9:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Producten ontwerpen in Siemens NX voor 3D-printen (STL-analyse) en CAD/CAM (NC-codes, hogesnelheidsfrezen).",
+      "Omvormprocessen (stuiken, extruderen, dieptrekken, walsen, gladtrekken) uitleggen en beoordelen op geschiktheid.",
+      "Ware spanningen, ware rekken, krachten, arbeid en vermogen berekenen voor koud- en warmvormprocessen."
+    ],
+    coordinator:{name:"Hutten, Remco", email:"remco.hutten@fontys.nl"}
+  },
+  { id:"HE1", code:"WCHE1", shortCode:"HE1", name:"Onderzoeksmethodiek", year:2, phase:"Hoofdfase 1", semester:"S4", quarters:["Q7","Q8"], domain:"PP", ec:5,
+    description:"Onderzoeksvaardigheden binnen een technologische context ter voorbereiding op stage- en afstudeerverslagen: probleemstelling, onderzoeksopzet, bronvalidatie (APA), onderzoeksvoorstel en eindrapport.",
+    finalGrade:"WCHE1T ≥ 5,5 (+ HE1P ≥ V)",
+    subtests:[
+      { code:"WCHE1P", short:"HE1P", name:"Onderzoeksvoorstel", form:"Portfolio assessment", minReq:"V (O-V-G)", reg:"Nee", schedule:{Q8:"Regulier",Q9:"Herkansing"} },
+      { code:"WCHE1T", short:"HE1T", name:"Onderzoek uitvoering", form:"Verslag", minReq:"≥ 5,5", reg:"Nee", schedule:{Q8:"Regulier",Q9:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Een probleemstelling, hoofdvraag en deelvragen formuleren en kwalitatieve/kwantitatieve onderzoeksmethoden onderbouwen.",
+      "Bronnen beoordelen op validiteit/betrouwbaarheid, correct verwijzen (APA) en een onderzoeksplanning (Gantt) opstellen.",
+      "Een volledig onderzoeksvoorstel en professioneel eindrapport opleveren conform stage- en afstudeerrichtlijnen."
+    ],
+    coordinator:{name:"Ridder, Marcel", email:"m.ridder@fontys.nl"}
+  },
+  { id:"PP5", code:"WFPP5", shortCode:"PP5", name:"Project & professionalisering 5", year:2, phase:"Hoofdfase 1", semester:"S4", quarters:["Q7","Q8"], domain:"PP", ec:3,
+    description:"Afsluiting van professionele vaardigheden via een onderzoeksopdracht en gestructureerd debat, plus oriëntatie op stage en minor, cv en LinkedIn-profiel.",
+    finalGrade:"WFPP5T1 ≥ 5,5 (+ PP5T2 = BEH)",
+    subtests:[
+      { code:"WFPP5T1", short:"PP5T1", name:"Professionalisering 5 deel 1", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{Q8:"Regulier",Q9:"Herkansing"} },
+      { code:"WFPP5T2", short:"PP5T2", name:"Professionalisering 5 deel 2", form:"Portfolio assessment", minReq:"BEH", reg:"Nee", schedule:{Q7:"Regulier",Q8:"Herkansing"} }
+    ],
+    learningGoals:[
+      "Eerder verworven professionele vaardigheden toepassen in een onderzoekscontext en gestructureerd debat.",
+      "Een goed onderbouwde keuze maken voor stage (S5) en minor (S6) en jezelf professioneel presenteren (cv, LinkedIn)."
+    ],
+    coordinator:{name:"Kroon, Jenny", email:"j.kroon@fontys.nl"}
+  },
+
+  // ================= JAAR 3 & JAAR 4 (W5–W8 · 120 EC) =================
+  { id:"STAGE", code:"WASTAGE", shortCode:"STAGE", name:"Stage", year:3, phase:"Hoofdfase 2", semester:"S5", quarters:["Q9","Q10"], domain:"PP", ec:30,
+    description:"Volledig semester bedrijfsstage waarin je werktuigbouwkundige kennis zelfstandig toepast in een realistische bedrijfsomgeving. Ingangseis cohort sept 2025+: = 60 EC J1 & ≥ 40 EC J2. Cohort vóór sept 2025 (OER-wijziging OC 27-10-2025 / IMR 27-11-2025): ≥ 80 EC uit J1+J2 waarvan ≥ 25 EC uit S3 OF ≥ 25 EC uit S4.",
+    finalGrade:"WASTAGEP ≥ 5,5",
+    subtests:[{ code:"WASTAGEP", short:"STAGEP", name:"Stage", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{} }],
+    learningGoals:[
+      "Professioneel en zelfstandig functioneren binnen een ingenieursbedrijf.",
+      "Werktuigbouwkundige kennis toepassen op ontwerp, analyse, testen, simulatie of productie.",
+      "Resultaten methodisch rapporteren en reflecteren op professionele ontwikkeling."
+    ],
+    coordinator:{name:"Amelsvoort, van Marieke", email:"m.vanamelsvoort@fontys.nl"}
+  },
+  { id:"MINOR", code:"Minor", shortCode:"MINOR", name:"Vrij te kiezen minor", year:3, phase:"Hoofdfase 2", semester:"S6", quarters:["Q11","Q12"], domain:"PP", ec:30,
+    description:"Vrij te kiezen verdiepende of verbredende minor van 30 EC (binnen Fontys, bij een andere hogeschool/universiteit of in het buitenland). Ingangseis: ≥ 45 EC uit jaar 1 behaald.",
+    finalGrade:"Conform gekozen minor (30 EC)",
+    subtests:[{ code:"Minor", short:"MINOR", name:"Freely selectable minor", form:"N.v.t.", minReq:"30 EC", reg:"N.v.t.", schedule:{} }],
+    learningGoals:["Leeruitkomsten conform het programma van de gekozen minor (30 EC)."],
+    coordinator:null
+  },
+  { id:"S7", code:"W7", shortCode:"W7", name:"Differentiatiesemester (3 richtingen · Engels)", year:4, phase:"Afstudeerfase", semester:"S7", quarters:["Q13","Q14"], domain:"PP", ec:30,
+    description:"Engelstalig differentiatiesemester met keuze uit 3 richtingen: (1) Energy Technology (W7-ET), (2) Innovation Engineering (W7-IE) of (3) Precision Engineering (W7-PE). Combineert Project S7 (PRS7A, 15 EC) met verplichte en keuzevakken (incl. EAGC7 & WAI2E2BIP conform OER W 2026–2027).",
+    finalGrade:"30 EC totaal (PRS7A = N + 15 EC modules)",
+    subtests:[
+      { code:"PRS7AP", short:"PRS7A", name:"Project S7 (15 EC)", form:"Portfolio assessment", minReq:"N ([ON-N-BN])", reg:"Nee", schedule:{} },
+      { code:"WACM10 / WACM5", short:"CM S7", name:"FEM (4 EC) · Design Principles for Precision (4 EC)", form:"Verslag / Portfolio", minReq:"≥ 5,5", reg:"Per vak", schedule:{} },
+      { code:"WBEP12/13/14", short:"EP S7", name:"Thermal Design (4) · Applied Energy Tech (4) · Sustainable Energy (3)", form:"Schriftelijk / Portfolio", minReq:"≥ 5,5 (+ Lab BEH)", reg:"Per vak", schedule:{} },
+      { code:"WBDG2 / WAPM13", short:"MR/PM", name:"Dynamic Behaviour High-tech (3) · Prod. & Mat. Precision (4)", form:"Verslag / Schriftelijk", minReq:"≥ 5,5", reg:"Per vak", schedule:{} },
+      { code:"WCPI / WABI", short:"INNOV", name:"Product Innovation (4 EC) · Business Innovation (4 EC)", form:"Portfolio / Schriftelijk", minReq:"VA / V & ≥ 5,5", reg:"Per vak", schedule:{} },
+      { code:"EAGC7 / WAI2E2BIP", short:"KEUZE", name:"GLOW Completion (4 EC) · I2E2 Blended Intensive Program (3 EC)", form:"Interview / Opdracht", minReq:"≥ 5,5 / Pass", reg:"Nee", schedule:{} }
+    ],
+    learningGoals:[
+      "W7-ET (Energy Technology): PRS7A (15) + WBEP12 (4) + WBEP13 (4) + WCEP14 (3) + 1 keuze van 4 EC (WABI, WACM10 of EAGC7).",
+      "W7-IE (Innovation Engineering): PRS7A (15) + WABI (4) + WCPI (4) + 1 keuze van 4 EC (WACM5, WACM10, WBEP12, WBEP13, WAPM13 of EAGC7) + 1 keuze van 3 EC (WCEP14, WBDG2 of WAI2E2BIP).",
+      "W7-PE (Precision Engineering): PRS7A (15) + WACM10 (4) + WACM5 (4) + WBDG2 (3) + WAPM13 (4)."
+    ],
+    coordinator:{name:"Berg, van den Susan", email:"susan.vandenberg@fontys.nl"}
+  },
+  { id:"GRAD", code:"MEBGRAD", shortCode:"AFST", name:"Afstuderen (Graduation)", year:4, phase:"Afstudeerfase", semester:"S8", quarters:["Q15","Q16"], domain:"PP", ec:30,
+    description:"Individuele afstudeeropdracht van 30 EC (Nederlands of Engels) bij een bedrijf of lectoraat waarmee je aantoont op bachelorniveau als startbekwaam werktuigbouwkundig ingenieur te kunnen opereren. Ingangseis: 120 EC uit jaar 1+2, stage behaald, PRS7 behaald en S7-toetsen gemaakt.",
+    finalGrade:"MEBGRADP ≥ 5,5 (OER Tentamen ≥ 6)",
+    subtests:[{ code:"MEBGRADP", short:"GRADP", name:"Graduation Project", form:"Portfolio assessment", minReq:"≥ 5,5", reg:"Nee", schedule:{} }],
+    learningGoals:[
+      "Zelfstandig een complex werktuigbouwkundig ontwerp- of onderzoeksvraagstuk analyseren, oplossen en valideren.",
+      "Professioneel rapporteren en het afstudeerproject verdedigen voor de afstudeercommissie."
+    ],
+    coordinator:{name:"Amelsvoort, van Marieke", email:"m.vanamelsvoort@fontys.nl"}
+  }
+];
+
+const COORDINATORS_NL = [
+  ["WACM10","S7","FEM Siemens NX","Buul, van Olaf","o.vanbuul@fontys.nl"],
+  ["WACM2","CM2","Sterkteleer","Sonnemans, Peter","p.sonnemans@fontys.nl"],
+  ["WACM4","CM4","Machineonderdelen","Buul, van Olaf","o.vanbuul@fontys.nl"],
+  ["WACM5","S7","Design Principles for Precision","Berg, van den Susan","susan.vandenberg@fontys.nl"],
+  ["WBCAD","CAD","CAD & tekenen","Witteman, Willem","w.witteman@fontys.nl"],
+  ["WBCM3","CM3","Dynamica","Os, van Clif","c.vanos@fontys.nl"],
+  ["WCCM1","CM1","Statica","Sonnemans, Peter","p.sonnemans@fontys.nl"],
+  ["WBEP12","S7","Thermal Design","Heiden, van der Pieter","p.vanderheiden@fontys.nl"],
+  ["WBEP13","S7","Applied Energy Technology","Heiden, van der Pieter","p.vanderheiden@fontys.nl"],
+  ["WCEP14","S7","Sustainable Energy Systems","Heiden, van der Pieter","p.vanderheiden@fontys.nl"],
+  ["WBEP21","EP21","Stromingsleer","Heiden, van der Pieter","p.vanderheiden@fontys.nl"],
+  ["WBEP22","EP22","Warmtetransport","Robers, Marloes","m.robers@fontys.nl"],
+  ["WBEP3","EP3","Toegepaste thermodynamica","Heiden, van der Pieter","p.vanderheiden@fontys.nl"],
+  ["WEEP1","EP1","Inleiding energietechniek","Heiden, van der Pieter","p.vanderheiden@fontys.nl"],
+  ["WBDG1","DG1","Dynamisch gedrag van systemen","Evers, Geert-Jan","g.evers@fontys.nl"],
+  ["WBDG2","S7","Dynamic Behaviour of High-tech Systems","Nas, Hans","h.nas@fontys.nl"],
+  ["WAMS","MS","Modelvorming en simulatie","Blanken, Thomas","t.blanken@fontys.nl"],
+  ["WEMR1","MR1","Elektronica, logica en meettechnieken","Nas, Hans","h.nas@fontys.nl"],
+  ["WEMR2","MR2","Meten en regelen","Nas, Hans","h.nas@fontys.nl"],
+  ["WAPM13","S7","Production and Materials for Precision","Hutten, Remco","remco.hutten@fontys.nl"],
+  ["WBPM2","PM2","Materiaalkeuze en warmtebehandelingen","Hutten, Remco","remco.hutten@fontys.nl"],
+  ["WCPM3","PM3","Omvormtechniek en AM","Hutten, Remco","remco.hutten@fontys.nl"],
+  ["WCPPR","PPR","Practicum productie","Rutjens, Eric","e.rutjens@fontys.nl"],
+  ["WEPM1","PM1","Basismodule engineering materialen & productietechnieken","Ridder, Marcel","m.ridder@fontys.nl"],
+  ["EXPO1–4","EXPO1","Expo project 1 t/m 4","Glaser, Joris","j.glaser@fontys.nl"],
+  ["WABI","S7","Business Innovation","Gerwen, van Johan","j.vangerwen@fontys.nl"],
+  ["WCPI","S7","Product Innovation","Naddaf Dezfuli, Sina","s.naddafdezfuli@fontys.nl"],
+  ["PRS7A","S7","Project semester 7","Berg, van den Susan","susan.vandenberg@fontys.nl"],
+  ["WASTAGE","STAGE","Stage","Amelsvoort, van Marieke","m.vanamelsvoort@fontys.nl"],
+  ["MEBGRAD","GRAD","Afstuderen (Graduation)","Amelsvoort, van Marieke","m.vanamelsvoort@fontys.nl"],
+  ["WCPP2","PP2","Project & professionalisering 2","Gerwen, van Johan","j.vangerwen@fontys.nl"],
+  ["WCPPE","PPE","Professionalisering Engels","Kemp, Serana","serana.kemp@fontys.nl"],
+  ["WBRGT","RGT","RGT ondersteuning","Amelsvoort, van Marieke","m.vanamelsvoort@fontys.nl"],
+  ["WCHE1","HE1","Onderzoeksmethodiek","Ridder, Marcel","m.ridder@fontys.nl"],
+  ["WEPP3","PP3","Project & professionalisering 3","Gerwen, van Johan","j.vangerwen@fontys.nl"],
+  ["WEPP1","PP1","Introproject Werktuigbouwkunde","Glaser, Joris","j.glaser@fontys.nl"],
+  ["WFPP4","PP4","Project & professionalisering 4","Gerwen, van Johan","j.vangerwen@fontys.nl"],
+  ["WFPP5","PP5","Project & professionalisering 5","Kroon, Jenny","j.kroon@fontys.nl"],
+  ["WAWI4","WI4","Ruimtelijke functies","Evers, Geert-Jan","g.evers@fontys.nl"],
+  ["WCWI1","WI1","Basis wiskunde","Frieke, Ernie","e.frieke@fontys.nl"],
+  ["WCWI2","WI2","Vervolg wiskunde","Verkruijsse, Shannon","s.verkruijsse@fontys.nl"],
+  ["WBWI5","WI5","Lineaire algebra","Kroon, Jenny","j.kroon@fontys.nl"],
+  ["WADOE","DOE","Statistiek & DoE","Kroon, Jenny","j.kroon@fontys.nl"]
+];
+
+const COURSES_EN = [
+  { id:"PP1", code:"MEEPP1", shortCode:"PP1", name:"Intro Project Mechanical Engineering (Flying Start)", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1"], domain:"PP", ec:2, description:"PP1 introduces students to mechanical engineering domains through team-based prototyping and collaboration.", finalGrade:"PP1P = Pass/Fail", subtests:[{ code:"MEEPP1P", short:"PP1P", name:"Intro Project", form:"Portfolio assessment", minReq:"PP1P = Pass", reg:"No", schedule:{Q1:"Regular",Q3:"Resit"} }], learningGoals:["The student is able to become acquainted with the various mechanical engineering fields and place them in relation with the project.","The student is able to contribute effectively as an individual in a team to create a working prototype (product).","The student is able to present a project in a clear way with the help of a poster.","The student is able to brainstorm effectively in a group.","The student is able to deal with pressure, problems and blockades in the team.","Gaining insight and developing one's own personal qualities that contribute to good collaboration.","The student is able to meet in a professional way with group members and tutors."], coordinator:{name:"Stroetinga, Martin",email:"m.stroetinga@fontys.nl"} },
+  { id:"PERSD", code:"MEAPERSD", shortCode:"PERSD", name:"Personal Development", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1"], domain:"PP", ec:1, description:"Prepares students for awareness and understanding of themselves, the Dutch environment, and the engineering culture.", finalGrade:"PERSDP = I, S or G", subtests:[{ code:"MEAPERSDP", short:"PERSDP", name:"Personal Development", form:"Portfolio assessment", minReq:"PERSDP = S or G", reg:"No", schedule:{Q1:"Regular",Q2:"Resit",Q3:"Resit",Q4:"Resit"} }], learningGoals:["Acquire and apply key principles of self-awareness.","Recognize and identify opportunities and challenges for interaction with the surrounding Dutch environment.","Show evidence of integration of tools for transitioning from High School to a Dutch HBO student.","Reflect on concepts such as knowledge, truth, responsibility, freedom.","Identify International, Brainport/NL, and home engineering environment and culture.","Gain awareness of critical thinking, decision making, reasoning, leadership, and argumentation."], coordinator:null },
+  { id:"CAD", code:"MEBCAD", shortCode:"CAD", name:"CAD & Drawings", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1","Q2"], domain:"CM", ec:3, description:"Basics of CAD modelling and technical drawing using Siemens NX: 3D models, assemblies, sheet-metal, and 2D drawings with dimensions, tolerances, and annotations.", finalGrade:"CAD 1 & CAD 2 = Pass", subtests:[{ code:"MEBCADP1", short:"CADP1", name:"CAD part 1", form:"Skills test", minReq:"CADP1 = Pass", reg:"No", schedule:{Q1:"Regular",Q2:"Resit",Q3:"Resit",Q4:"Resit"} },{ code:"MEBCADP2", short:"CADP2", name:"CAD part 2", form:"Skills test", minReq:"CADP2 = Pass", reg:"No", schedule:{Q1:"Resit",Q2:"Regular",Q3:"Resit",Q4:"Resit"} }], learningGoals:["Create 3D designs in Siemens NX using fully constrained sketches and modelling features.","Generate complete technical drawings with multiple views, dimensions, cross-sections, projections, and threads.","Assemble NX components into functional mechanical assemblies with proper constraints.","Design sheet-metal components in CAD with appropriate features and manufacturing considerations.","Produce accurate 2D technical drawings with fits, tolerances, roughness symbols, and positional specifications."], coordinator:{name:"Witteman, Willem",email:"w.witteman@fontys.nl"} },
+  { id:"PM1", code:"MEBPM1", shortCode:"PM1", name:"Fundamentals of Engineering Materials and Manufacturing", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1","Q2"], domain:"PM", ec:5, description:"Introduces materials science, production technologies and mechanical testing: performing tests, capturing data, analysing results, and reporting.", finalGrade:"(PM1T1 + PM1T2) / 2", calc:{type:"avg2",inputs:[{id:"PM1T1",min:5.5},{id:"PM1T2",min:5.5}],passFinal:5.5,extraPass:["PM1P (Pass)"]}, subtests:[{ code:"MEBPM1P", short:"PM1P", name:"Materials Lab", form:"Report", minReq:"PM1P = Pass", reg:"No", schedule:{Q1:"Regular",Q2:"Resit",Q3:"Resit",Q4:"Resit"} },{ code:"MEBPM1T1", short:"PM1T1", name:"Production & Materials 1", form:"Written knowledge test", minReq:"PM1T1 >= 5,5", reg:"Yes", schedule:{Q1:"Regular",Q2:"Resit",Q3:"Resit",Q4:"Resit"} },{ code:"MEBPM1T2", short:"PM1T2", name:"Production & Materials 2", form:"Written knowledge test", minReq:"PM1T2 >= 5,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Regular",Q3:"Resit",Q4:"Resit"} }], learningGoals:["Perform mechanical tests on metal samples and determine material properties.","Explain building blocks of matter, phases, crystal structures, and relate microstructures to behaviour.","Compare properties and applications of metals, ceramics, and advanced materials.","Interpret binary phase diagrams, define alloys and compounds, explain phase transformations.","Create clear and complete data sheets documenting measurements and results.","Compare production techniques and their impact on production time and product quality."], coordinator:{name:"Ridder, Marcel",email:"m.ridder@fontys.nl"} },
+  { id:"RGT", code:"MEBRGT", shortCode:"RGT", name:"RGT Support (Career Orientation)", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1"], domain:"PP", ec:1, description:"Explores regional technology and innovation in Eindhoven, comparing global engineering practices and engaging with your future career.", finalGrade:"RGT = Pass", subtests:[{ code:"MEBRGTP", short:"RGT", name:"Career orientation", form:"Portfolio assessment", minReq:"RGT = Pass", reg:"No", schedule:{Q1:"Regular",Q3:"Resit"} }], learningGoals:["Reflect on historical development of Eindhoven into a modern high-tech region.","Compare being an engineer in your home country vs. Eindhoven.","Describe the role of a mechanical engineer in various companies.","Identify engineering fields and job roles matching your interests and strengths.","Explain how engineering projects are organized in industry.","Reflect on your future career path and formulate initial personal goals."], coordinator:{name:"Statia, Melissa",email:"m.statia@fontys.nl"} },
+  { id:"WI1", code:"MECWI1", shortCode:"WI1", name:"Introduction Mathematics", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1","Q2"], domain:"WI", ec:5, description:"Fundamental engineering mathematics: algebra, functions, trigonometry, differentiation, and optimization problems.", finalGrade:"(WI1T1 + WI1T2) / 2", calc:{type:"avg2",inputs:[{id:"WI1T1",min:5.5},{id:"WI1T2",min:5.5}],passFinal:5.5}, subtests:[{ code:"MECWI1T1", short:"WI1T1", name:"Math 1 part 1", form:"Written knowledge test", minReq:"WI1T1 >= 5,5", reg:"Yes", schedule:{Q1:"Regular",Q2:"Resit",Q3:"Resit",Q4:"Resit"} },{ code:"MECWI1T2", short:"WI1T2", name:"Math 1 part 2", form:"Written knowledge test", minReq:"WI1T2 >= 5,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Regular",Q3:"Resit",Q4:"Resit"} }], learningGoals:["Apply algebraic rules of arithmetic to manipulate expressions.","Work with polynomial, rational, exponential, logarithmic, power, and modulus functions.","Determine intercepts, domain, range, extrema, asymptotes, and factorize nth-degree functions.","Solve equations and inequalities across standard function types.","Perform trigonometric calculations and interpret alternating signals.","Apply differentiation rules, determine tangent lines, and solve optimization problems."], coordinator:{name:"Frieke, Ernie",email:"e.frieke@fontys.nl"} },
+  { id:"CM1", code:"MECCM1", shortCode:"CM1", name:"Statics", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1","Q2"], domain:"CM", ec:3, description:"Basics of statics: forces, moments, distributed loads, free-body diagrams (FBD), equilibrium equations, support reactions, internal forces, friction, centroids, and two-force members.", finalGrade:"(CM1T1 + CM1T2) / 2 >= 5,5", calc:{type:"avg2",inputs:[{id:"CM1T1",min:4.5},{id:"CM1T2",min:4.5}],passFinal:5.5}, subtests:[{ code:"MECCM1T1", short:"CM1T1", name:"Statics part 1", form:"Written knowledge test", minReq:"CM1T1 >= 4,5", reg:"Yes", schedule:{Q1:"Regular",Q2:"Resit",Q3:"Resit",Q4:"Resit"} },{ code:"MECCM1T2", short:"CM1T2", name:"Statics part 2", form:"Written knowledge test", minReq:"CM1T2 >= 4,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Regular",Q3:"Resit",Q4:"Resit"} }], learningGoals:["Calculate force, moment and distributed load in 2D and/or 3D.","Construct a free-body diagram (FBD) of statically determined constructions.","Write equilibrium equations and determine support reactions in 2D/3D.","Recognize and apply two-force elements.","Calculate frictional forces acting on a single body.","Dissect compound statically determinate constructions into FBDs.","Determine and check internal loads (N, V and M-profiles).","Calculate centroid of a cross section based on standard geometries."], coordinator:{name:"Sonnemans, Peter",email:"p.sonnemans@fontys.nl"} },
+  { id:"EP1", code:"MEDEP1", shortCode:"EP1", name:"Introduction Energy Theory", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1","Q2"], domain:"EP", ec:3, description:"Basics of fluid mechanics and thermodynamics: flow velocities, mass/volume flow, pressures, energy conversion in pumps/turbines, First Law of Thermodynamics, ideal gas law, and thermodynamic processes.", finalGrade:"(EP1T1 + EP1T2) / 2", calc:{type:"avg2",inputs:[{id:"EP1T1",min:5.5},{id:"EP1T2",min:5.5}],passFinal:5.5,extraPass:["EP1P (Pass)"]}, subtests:[{ code:"MEDEP1P", short:"EP1P", name:"Introduction Energy Lab", form:"Portfolio assessment", minReq:"EP1P = Pass", reg:"No", schedule:{Q1:"Regular",Q2:"Resit",Q3:"Resit",Q4:"Resit"} },{ code:"MEDEP1T1", short:"EP1T1", name:"Introduction Fluid Mechanics", form:"Written knowledge test", minReq:"EP1T1 >= 5,5", reg:"Yes", schedule:{Q1:"Regular",Q2:"Resit",Q3:"Resit",Q4:"Resit"} },{ code:"MEDEP1T2", short:"EP1T2", name:"Introduction Thermodynamics", form:"Written knowledge test", minReq:"EP1T2 >= 5,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Regular",Q3:"Resit",Q4:"Resit"} }], learningGoals:["Calculate flow velocity in a practical setup.","Calculate flow velocity, mass flowrate and volume flowrate.","Apply steady-flow energy equation including added/removed power.","Distinguish absolute, relative, gauge, vacuum, static, dynamic, hydrostatic, and stagnation pressures.","Calculate pressure in a stationary fluid & efficiencies of pump/motor and turbine/generator systems.","Apply First Law of Thermodynamics to open/closed systems, ideal gas law, and polytropic processes."], coordinator:{name:"Heiden, van der Pieter",email:"p.vanderheiden@fontys.nl"} },
+  { id:"PPR", code:"MECPPR", shortCode:"PPR", name:"Manufacturing Practical", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q1","Q2"], domain:"PM", ec:2, description:"Hands-on production skills with conventional and CNC equipment, sheet metal, welding, and dimensional inspection. Given throughout S1 & S2.", finalGrade:"PPR1 & PPR2 = Pass", subtests:[{ code:"MECPPRP1", short:"PPR1P", name:"Production lab part 1 (Turning & Milling)", form:"Skills test", minReq:"PPR1 = Pass", reg:"No", schedule:{Q1:"*",Q2:"*",Q3:"*",Q4:"*"} },{ code:"MECPPRP2", short:"PPR2P", name:"Production lab part 2 (Welding & Forming)", form:"Skills test", minReq:"PPR2 = Pass", reg:"No", schedule:{Q1:"*",Q2:"*",Q3:"*",Q4:"*"} }], learningGoals:["Safely operate lathes, milling machines, drills, welding equipment, and bending tools.","Produce simple mechanical components according to dimensions and tolerances.","Choose the right manufacturing process based on material, geometry, and requirements.","Read technical drawings and translate them into workshop setups.","Evaluate manufactured part quality and surface finish."], coordinator:{name:"Rutjens, Eric",email:"e.rutjens@fontys.nl"} },
+  { id:"PP2", code:"MEEPP2", shortCode:"PP2", name:"Project & Professionalisation 2", year:1, phase:"Propedeutic Phase", semester:"S1", quarters:["Q2"], domain:"PP", ec:5, description:"Develops design and communication skills through project work and theoretical workshops (professionalization & IEEE report writing).", finalGrade:"PP2P", subtests:[{ code:"MEEPP2P", short:"PP2P", name:"Project 2", form:"Portfolio assessment", minReq:"PP2P >= 5,5", reg:"No", schedule:{Q2:"Regular",Q4:"Resit"} },{ code:"MEEPP2T1", short:"PP2T1", name:"Professionalization 2 part 1", form:"Portfolio assessment", minReq:"Pass & mandatory attendance", reg:"No", schedule:{Q2:"Regular",Q4:"Resit"} },{ code:"MEEPP2T2", short:"PP2T2", name:"Professionalization 2 part 2 (Report writing)", form:"Portfolio assessment", minReq:"Pass & mandatory attendance", reg:"No", schedule:{Q2:"Regular",Q4:"Resit"} }], learningGoals:["Apply structured design methodology to define requirements and justify design choices.","Plan and execute a team project across phases.","Create and test a proof-of-concept verified with scientific principles.","Make well-reasoned engineering decisions with ethical awareness.","Use creativity methods and write a professional engineering report with IEEE citations."], coordinator:{name:"Gerwen, van Johan",email:"j.vangerwen@fontys.nl"} },
+  { id:"CM2", code:"MEACM2", shortCode:"CM2", name:"Mechanics of Materials", year:1, phase:"Propedeutic Phase", semester:"S2", quarters:["Q3","Q4"], domain:"CM", ec:5, description:"Mechanical analysis of loaded structures: moment of inertia, stresses and deformations in determinate/indeterminate constructions, stress transformations, thin-walled pressure vessels, and column buckling.", finalGrade:"(CM2T1 + CM2T2) / 2 >= 5,5", calc:{type:"avg2",inputs:[{id:"CM2T1",min:4.5},{id:"CM2T2",min:4.5}],passFinal:5.5}, subtests:[{ code:"MEACM2T1", short:"CM2T1", name:"Mechanics of Materials 1", form:"Written knowledge test", minReq:"CM2T1 >= 4,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Regular",Q4:"Resit"} },{ code:"MEACM2T2", short:"CM2T2", name:"Mechanics of Materials 2", form:"Written knowledge test", minReq:"CM2T2 >= 4,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Resit",Q4:"Regular"} }], learningGoals:["Calculate moment of inertia of composite sections.","Calculate stresses and deformations in statically determinate constructions.","Determine support reactions, internal stress and deformation in statically indeterminate constructions.","Calculate maximum stresses using stress transformations.","Calculate stresses in thin-walled pressurized vessels and buckling of columns."], coordinator:{name:"Sonnemans, Peter",email:"p.sonnemans@fontys.nl"} },
+  { id:"MS", code:"MEAMS", shortCode:"MS", name:"Modelling & Simulation", year:1, phase:"Propedeutic Phase", semester:"S2", quarters:["Q4"], domain:"MR", ec:4, description:"Model, simulate, and analyse 1st- and 2nd-order mechanical, electrical, and thermal dynamic systems using differential equations and MATLAB Simulink.", finalGrade:"MSP", subtests:[{ code:"MEAMSP", short:"MSP", name:"Modelling & Simulation P", form:"Portfolio assessment", minReq:"MSP >= 5,5", reg:"No", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Resit",Q4:"Regular"} }], learningGoals:["Draw system sketches for 1st- and 2nd-order dynamic systems.","Derive differential equations for mechanical, electrical, and thermal setups.","Implement and solve numerical simulation models in MATLAB Simulink.","Apply elementary measurement methods and validate simulation vs. experimental results.","Communicate results clearly in structured technical reports."], coordinator:{name:"Nas, Hans",email:"h.nas@fontys.nl"} },
+  { id:"EP21", code:"MEBEP21", shortCode:"EP21", name:"Fluid Mechanics", year:1, phase:"Propedeutic Phase", semester:"S2", quarters:["Q4"], domain:"EP", ec:3, description:"Laminar vs. turbulent flow, viscous flow, pipe friction losses, pump & piping analysis using energy equations, NPSH analysis, and pump selection.", finalGrade:"EP21T", subtests:[{ code:"MEBEP21P", short:"EP21P", name:"Pumps lab", form:"Portfolio assessment", minReq:"EP21P = Pass", reg:"No", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Resit",Q4:"Regular"} },{ code:"MEBEP21T", short:"EP21T", name:"Fluid Mechanics", form:"Written knowledge test", minReq:"EP21T >= 5,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Resit",Q4:"Regular"} }], learningGoals:["Use measurement devices for pressure, flow rate, pressure drop, and power.","Calculate volume flow, mass flow, power, and efficiency from test setups.","Classify laminar/turbulent flow and compute viscous flow in pipes.","Apply energy equations to pump/ventilator installations.","Select pumps using pump curves, pipe characteristics, and NPSH analysis."], coordinator:null },
+  { id:"WI2", code:"MECWI2", shortCode:"WI2", name:"Advanced Mathematics", year:1, phase:"Propedeutic Phase", semester:"S2", quarters:["Q3","Q4"], domain:"WI", ec:5, description:"Complex numbers, integration, 1st- and 2nd-order differential equations, transfer functions, Bode diagrams, and RLC circuits.", finalGrade:"(WI2T1 + WI2T2) / 2", calc:{type:"avg2",inputs:[{id:"WI2T1",min:5.5},{id:"WI2T2",min:5.5}],passFinal:5.5}, subtests:[{ code:"MECWI2T1", short:"WI2T1", name:"Math 2 part 1", form:"Written knowledge test", minReq:"WI2T1 >= 5,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Regular",Q4:"Resit"} },{ code:"MECWI2T2", short:"WI2T2", name:"Math 2 part 2", form:"Written knowledge test", minReq:"WI2T2 >= 5,5", reg:"Yes", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Resit",Q4:"Regular"} }], learningGoals:["Calculate complex numbers, nth-degree solutions, alternating signals, and RLC impedance.","Compute definite/indefinite integrals and enclosed areas.","Classify and solve 1st- and 2nd-order differential equations.","Determine transfer functions, draw Bode diagrams, and calculate forced response."], coordinator:{name:"Verkruijsse, Shannon",email:"s.verkruijsse@fontys.nl"} },
+  { id:"MR1", code:"MEDMR1", shortCode:"MR1", name:"Electronics, Logic & Measurement", year:1, phase:"Propedeutic Phase", semester:"S2", quarters:["Q3","Q4"], domain:"MR", ec:5, description:"Fundamentals of digital and analog measurement and control systems: binary/hex, Boolean algebra, Karnaugh maps, state diagrams, microcontrollers, AD/DA conversion, and analog electronics.", finalGrade:"(MR1T1 + MR1T2) / 2", calc:{type:"avg2",inputs:[{id:"MR1T1",min:5.5},{id:"MR1T2",min:5.5}],passFinal:5.5,extraPass:["MR1 lab"]}, subtests:[{ code:"MEDMR1P", short:"MR1P", name:"MR1 lab", form:"Portfolio assessment", minReq:"Pass", reg:"No", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Resit",Q4:"Regular"} },{ code:"MEDMR1T1", short:"MR1T1", name:"MR1 part 1", form:"Written case study test", minReq:"MR1T1 >= 5,5", reg:"No", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Regular",Q4:"Resit"} },{ code:"MEDMR1T2", short:"MR1T2", name:"MR1 part 2", form:"Written case study test", minReq:"MR1T2 >= 5,5", reg:"No", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Resit",Q4:"Regular"} }], learningGoals:["Understand digital systems, Boolean algebra, and Karnaugh maps.","Work with flowcharts, state diagrams, truth tables, and combinatorial logic.","Understand microcontrollers, AD/DA converters, and sensors.","Measure and analyse analog systems and signal conditioning."], coordinator:{name:"Nas, Hans",email:"h.nas@fontys.nl"} },
+  { id:"PP3", code:"MEDPP3", shortCode:"PP3", name:"Project & Professionalization 3", year:1, phase:"Propedeutic Phase", semester:"S2", quarters:["Q3","Q4"], domain:"PP", ec:8, description:"Full structured new-product innovation project including patent expert consultation, V-cycle/Kroonenberg/Kesselring methods, project management, ethics, sustainability, and pitching.", finalGrade:"(PP3P1 + PP3P2) / 2", calc:{type:"avg2",inputs:[{id:"PP3P1",min:5.5},{id:"PP3P2",min:5.5}],passFinal:5.5,extraPass:["PP3T1","PP3T2"]}, subtests:[{ code:"MEDPP3P1", short:"PP3P1", name:"Project part 1", form:"Portfolio assessment", minReq:"PP3P1 >= 5,5", reg:"No", schedule:{Q1:"Resit",Q3:"Regular"} },{ code:"MEDPP3P2", short:"PP3P2", name:"Project part 2", form:"Portfolio assessment", minReq:"PP3P2 >= 5,5", reg:"No", schedule:{Q2:"Resit",Q4:"Regular"} },{ code:"MEDPP3T1", short:"PP3T1", name:"Professionalization 3 part 1", form:"Portfolio assessment", minReq:"Pass & mandatory attendance", reg:"No", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Regular",Q4:"Resit"} },{ code:"MEDPP3T2", short:"PP3T2", name:"Professionalization 3 part 2", form:"Portfolio assessment", minReq:"Pass & mandatory attendance", reg:"No", schedule:{Q1:"Resit",Q2:"Resit",Q3:"Resit",Q4:"Regular"} }], learningGoals:["Apply Gantt charts, WBS, phasing, QLTC, and team agreements.","Use V-cycle, Kroonenberg model, and Kesselring method to justify design choices.","Demonstrate teamwork, leadership, ethical reasoning, pitching, and structured progress reporting."], coordinator:{name:"Gerwen, van Johan",email:"j.vangerwen@fontys.nl"} },
+  { id:"EXPO1", code:"EXPO1", shortCode:"EXPO1", name:"Expo 1", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q5"], domain:"PP", ec:3, description:"Multidisciplinary EXPO project in teams of seven on real industry, competition, or Fontys Engineering research assignments.", finalGrade:"EXPO 1", subtests:[{ code:"EXPO1P", short:"EXPO1P", name:"Expo project 1", form:"Portfolio assessment", minReq:"EXPO 1 >= 5,5", reg:"No", schedule:{Q5:"Regular",Q6:"Resit"} }], learningGoals:["Apply technical knowledge to create a working product in a multidisciplinary team.","Design methodically, substantiate with theory, report professionally, and defend results to a jury."], coordinator:{name:"Robers, Marloes",email:"m.robers@fontys.nl"} },
+  { id:"EXPO2", code:"EXPO2", shortCode:"EXPO2", name:"Expo 2", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q6"], domain:"PP", ec:3, description:"Second-quarter multidisciplinary EXPO project in teams of seven tackling engineering assignments from industry or research.", finalGrade:"EXPO 2", subtests:[{ code:"EXPO2P", short:"EXPO2P", name:"Expo project 2", form:"Portfolio assessment", minReq:"EXPO 2 >= 5,5", reg:"No", schedule:{Q6:"Regular",Q7:"Resit"} }], learningGoals:["Apply technical knowledge to create a working product in a multidisciplinary team.","Design methodically, substantiate with theory, report professionally, and defend results to a jury."], coordinator:{name:"Robers, Marloes",email:"m.robers@fontys.nl"} },
+  { id:"WI4", code:"MEAWI4", shortCode:"WI4", name:"Spatial Functions", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q5"], domain:"WI", ec:1, description:"Multivariable calculus and spatial analysis: 2D/3D functions, partial derivatives, multiple integrals for volume, mass, centre of mass, and moment of inertia.", finalGrade:"WI4T", subtests:[{ code:"MEAWI4T", short:"WI4T", name:"Spatial Functions", form:"Written knowledge test", minReq:"WI4T >= 5,5", reg:"Yes", schedule:{Q5:"Regular",Q6:"Resit"} }], learningGoals:["Recognize and draw 2D and 3D figures from equations.","Calculate partial derivatives for tangent plane and total differential.","Integrate 2D/3D functions for volume, mass, centre of mass, and moment of inertia."], coordinator:{name:"Evers, Geert-Jan",email:"g.evers@fontys.nl"} },
+  { id:"CM3", code:"MEBCM3", shortCode:"CM3", name:"Dynamics", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q5","Q6"], domain:"CM", ec:3, description:"Kinematics and rigid-body dynamics through experiments and theory: moments of inertia, spring constants, Newton's laws, work-energy, impulse, collisions, and rotational motion.", finalGrade:"CM3T", subtests:[{ code:"MEBCM3P", short:"CM3P", name:"Dynamics Lab", form:"Portfolio assessment", minReq:"CM3P = Pass", reg:"No", schedule:{Q6:"Regular",Q7:"Resit"} },{ code:"MEBCM3T", short:"CM3T", name:"Dynamics", form:"Written knowledge test", minReq:"CM3T >= 5,5", reg:"Yes", schedule:{Q6:"Regular",Q7:"Resit"} }], learningGoals:["Determine experimental mechanical properties (moment of inertia, spring constants).","Analyse kinematics and derive equations of motion for particles and rigid bodies.","Calculate power, efficiency, impulses, collisions, and translational/rotational dynamics."], coordinator:{name:"Os, van Clif",email:"c.vanos@fontys.nl"} },
+  { id:"DG1", code:"MEBDG1", shortCode:"DG1", name:"Dynamic System Behaviour", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q6"], domain:"MR", ec:4, description:"Model and simulate dynamic and thermal systems using MATLAB, Simscape, and Simscape Multibody in time and frequency domains.", finalGrade:"DG1T", subtests:[{ code:"MEBDG1T", short:"DG1T", name:"Dynamic System Behaviour", form:"Portfolio assessment", minReq:"DG1T >= 5,5", reg:"No", schedule:{Q6:"Regular",Q7:"Resit"} }], learningGoals:["Create dynamic and thermal Simscape models.","Analyse static problems via MATLAB scripting and make design recommendations.","Create, validate, and analyse Simscape Multibody & thermodynamic models."], coordinator:null },
+  { id:"EP22", code:"MEBEP22", shortCode:"EP22", name:"Heat Transfer", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q5"], domain:"EP", ec:3, description:"Conduction, convection, and radiation; heat flow and temperature distribution; heat exchanger analysis and Simscape heating/cooling models.", finalGrade:"EP22T", subtests:[{ code:"MEBEP22P", short:"EP22P", name:"Heat Transfer Lab", form:"Report", minReq:"EP22P = Pass", reg:"No", schedule:{Q5:"Regular",Q6:"Resit"} },{ code:"MEBEP22T", short:"EP22T", name:"Heat Transfer", form:"Written knowledge test", minReq:"EP22T >= 5,5", reg:"Yes", schedule:{Q5:"Regular",Q6:"Resit"} }], learningGoals:["Gain insight in conduction, convection, and radiation.","Calculate heat flow, temperature distributions, and simple heat exchangers.","Analyse heating-up models via Simscape in time and position domains."], coordinator:{name:"Robers, Marloes",email:"m.robers@fontys.nl"} },
+  { id:"PM2", code:"MEBPM2", shortCode:"PM2", name:"Selection of Engineering Materials & Heat Treatment", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q5","Q6"], domain:"PM", ec:5, description:"Heat treatment, microstructure analysis, Jominy/Rockwell testing, CCT diagrams, failure analysis, and Ashby material selection for metals and plastics.", finalGrade:"(PM2T1 + PM2T2) / 2 >= 5,5", calc:{type:"avg2",inputs:[{id:"PM2T1",min:4.5},{id:"PM2T2",min:4.5}],passFinal:5.5,extraPass:["PM2P1","PM2P2"]}, subtests:[{ code:"MEBPM2P1", short:"PM2P1", name:"PM2 Lab part 1", form:"Skills test", minReq:"PM2P1 = Pass", reg:"No", schedule:{Q5:"Regular",Q6:"Resit"} },{ code:"MEBPM2P2", short:"PM2P2", name:"PM2 Lab part 2", form:"Skills test", minReq:"PM2P2 = Pass", reg:"No", schedule:{Q6:"Regular",Q7:"Resit"} },{ code:"MEBPM2T1", short:"PM2T1", name:"PM2 part 1", form:"Written knowledge test", minReq:"PM2T1 >= 4,5 (TER)", reg:"Yes", schedule:{Q5:"Regular",Q6:"Resit"} },{ code:"MEBPM2T2", short:"PM2T2", name:"PM2 part 2", form:"Written knowledge test", minReq:"PM2T2 >= 4,5 (TER)", reg:"Yes", schedule:{Q6:"Regular",Q7:"Resit"} }], learningGoals:["Perform Jominy end-quench, Rockwell hardness, tensile, and impact tests.","Identify microstructures using optical microscopy and CCT diagrams.","Identify failure mechanisms and apply the Ashby method for material selection."], coordinator:{name:"Hutten, Remco",email:"remco.hutten@fontys.nl"} },
+  { id:"WI5", code:"MEBWI5", shortCode:"WI5", name:"Linear Algebra", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q6"], domain:"WI", ec:1, description:"Matrix methods for structural analysis and dynamic systems: matrix operations, inverse/determinant, linear systems, stiffness matrices, and eigenvalues.", finalGrade:"WI5T", subtests:[{ code:"MEBWI5T", short:"WI5T", name:"Linear Algebra", form:"Written knowledge test", minReq:"WI5T >= 5,5", reg:"Yes", schedule:{Q6:"Regular",Q7:"Resit"} }], learningGoals:["Perform matrix/vector operations and compute inverse, determinant, and transpose.","Solve linear equation systems and construct structural stiffness matrices.","Solve 1st-order differential equations using eigenvalues and eigenvectors."], coordinator:{name:"Blanken, Thomas",email:"t.blanken@fontys.nl"} },
+  { id:"MR2", code:"MEDMR2", shortCode:"MR2", name:"Measurement & Control", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q5","Q6"], domain:"MR", ec:5, description:"Analyse, model, and design measurement and control systems: transfer functions, Laplace domain, block diagrams, root locus, MATLAB/Simulink, and P/PID tuning (Ziegler-Nichols).", finalGrade:"(MR2T1 + MR2T2) / 2", calc:{type:"avg2",inputs:[{id:"MR2T1",min:5.5},{id:"MR2T2",min:5.5}],passFinal:5.5,extraPass:["MR2P1","MR2P2"]}, subtests:[{ code:"MEDMR2P1", short:"MR2P1", name:"MR2 lab part 1", form:"Portfolio assessment", minReq:"MR2P1 = Pass", reg:"No", schedule:{Q5:"Regular",Q6:"Resit"} },{ code:"MEDMR2P2", short:"MR2P2", name:"MR2 lab part 2", form:"Portfolio assessment", minReq:"MR2P2 = Pass", reg:"No", schedule:{Q6:"Regular",Q7:"Resit"} },{ code:"MEDMR2T1", short:"MR2T1", name:"MR2 part 1", form:"Written knowledge test", minReq:"MR2T1 >= 5,5", reg:"Yes", schedule:{Q5:"Regular",Q6:"Resit"} },{ code:"MEDMR2T2", short:"MR2T2", name:"MR2 part 2", form:"Written case study test", minReq:"MR2T2 >= 5,5", reg:"No", schedule:{Q6:"Regular",Q7:"Resit"} }], learningGoals:["Acquire and process measurement data and quantify total measurement error.","Derive transfer functions, block diagrams, poles, stability, and root-locus plots.","Design and tune P and PID controllers in MATLAB/Simulink."], coordinator:{name:"Nas, Hans",email:"h.nas@fontys.nl"} },
+  { id:"PP4", code:"MEEPP4", shortCode:"PP4", name:"Project & Professionalization 4", year:2, phase:"Core Phase 1", semester:"S3", quarters:["Q5","Q6"], domain:"PP", ec:2, description:"Interviewing, technical writing, systems engineering, FMEA, CE/ethics workshops, and orientation to internships & minors.", finalGrade:"PP4T1 & PP4T2 = Pass", subtests:[{ code:"MEEPP4T1", short:"PP4T1", name:"Professionalization 4 part 1", form:"Portfolio assessment", minReq:"Pass & mandatory attendance", reg:"No", schedule:{Q6:"Regular",Q7:"Resit"} },{ code:"MEEPP4T2", short:"PP4T2", name:"Professionalization 4 part 2", form:"Portfolio assessment", minReq:"Pass & mandatory attendance", reg:"No", schedule:{Q6:"Regular",Q7:"Resit"} }], learningGoals:["Translate customer needs into requirements and apply FMEA for safety/risk.","Apply CE and ethical theories in engineering dilemmas.","Communicate professionally and orient toward internships and minors."], coordinator:{name:"Gerwen, van Johan",email:"j.vangerwen@fontys.nl"} },
+  { id:"EXPO3", code:"EXPO3", shortCode:"EXPO3", name:"Expo 3", year:2, phase:"Core Phase 1", semester:"S4", quarters:["Q7"], domain:"PP", ec:3, description:"Semester 4 multidisciplinary EXPO project in teams of seven working on industry, competition, or Fontys Engineering research challenges.", finalGrade:"EXPO 3", subtests:[{ code:"EXPO3P", short:"EXPO3P", name:"Expo project 3", form:"Portfolio assessment", minReq:"EXPO 3 >= 5,5", reg:"No", schedule:{Q7:"Regular",Q8:"Resit"} }], learningGoals:["Apply technical knowledge to build a working product in a multidisciplinary team.","Substantiate design with theory, report professionally, and present to a jury."], coordinator:{name:"Robers, Marloes",email:"m.robers@fontys.nl"} },
+  { id:"EXPO4", code:"EXPO4", shortCode:"EXPO4", name:"Expo 4", year:2, phase:"Core Phase 1", semester:"S4", quarters:["Q8"], domain:"PP", ec:3, description:"Final second-year multidisciplinary EXPO project in teams of seven.", finalGrade:"EXPO 4", subtests:[{ code:"EXPO4P", short:"EXPO4P", name:"Expo project 4", form:"Portfolio assessment", minReq:"EXPO 4 >= 5,5", reg:"No", schedule:{Q8:"Regular",Q9:"Resit"} }], learningGoals:["Apply technical knowledge to build a working product in a multidisciplinary team.","Substantiate design with theory, report professionally, and present to a jury."], coordinator:{name:"Robers, Marloes",email:"m.robers@fontys.nl"} },
+  { id:"DOE", code:"MEADOE", shortCode:"DOE", name:"Statistics & Design of Experiments", year:2, phase:"Core Phase 1", semester:"S4", quarters:["Q7"], domain:"WI", ec:2, description:"Probability theory, statistical analysis, hypothesis testing, regression, and weekly practical DoE experiments and presentations.", finalGrade:"DOEP", subtests:[{ code:"MEADOEP", short:"DOEP", name:"Design of Experiments", form:"Portfolio assessment", minReq:"DOEP >= 5,5", reg:"No", schedule:{Q7:"Regular",Q8:"Resit"} }], learningGoals:["Plan, conduct, and optimize a DoE experiment with proper factors, levels, and replicas.","Analyse significance, interactions, confidence intervals, residuals, and outliers.","Present and defend findings professionally using relevant data and figures."], coordinator:{name:"Kroon, Jenny",email:"j.kroon@fontys.nl"} },
+  { id:"CM4", code:"MEBCM4", shortCode:"CM4", name:"Machine Elements", year:2, phase:"Core Phase 1", semester:"S4", quarters:["Q7","Q8"], domain:"CM", ec:5, description:"Design of bolted/riveted joints, rolling bearing selection and fatigue life, plus FEM/FEA pre- and post-processing in cylindrical coordinates.", finalGrade:"(CM4T1 + CM4T2) / 2 >= 5,5", calc:{type:"avg2",inputs:[{id:"CM4T1",min:4.5},{id:"CM4T2",min:4.5}],passFinal:5.5,extraPass:["CM4P1 (S/G)","CM4P2 (S/G)","CM4P3 (S/G)"]}, subtests:[{ code:"MEBCM4P1", short:"CM4P1", name:"Machine Elements Lab 1", form:"Report", minReq:"S or G", reg:"No", schedule:{Q7:"Regular",Q8:"Resit"} },{ code:"MEBCM4P2", short:"CM4P2", name:"Machine Elements Lab 2", form:"Skills test", minReq:"S or G", reg:"No", schedule:{Q8:"Regular",Q9:"Resit"} },{ code:"MEBCM4P3", short:"CM4P3", name:"Machine Elements Lab 3", form:"Skills test", minReq:"S or G", reg:"No", schedule:{Q8:"Regular",Q9:"Resit"} },{ code:"MEBCM4T1", short:"CM4T1", name:"Machine Elements part 1", form:"Written knowledge test", minReq:"CM4T1 >= 4,5", reg:"Yes", schedule:{Q7:"Regular",Q8:"Resit"} },{ code:"MEBCM4T2", short:"CM4T2", name:"Machine Elements part 2", form:"Written knowledge test", minReq:"CM4T2 >= 4,5", reg:"Yes", schedule:{Q8:"Regular",Q9:"Resit"} }], learningGoals:["Perform FEA pre- and post-processing including meshes, boundary conditions, and cylindrical coordinates.","Analyse bolted/riveted joints for stiffness, tension, shear, preload, and fatigue.","Select rolling bearings and compute bearing life under variable loading."], coordinator:{name:"Os, van Clif",email:"c.vanos@fontys.nl"} },
+  { id:"EP3", code:"MEBEP3", shortCode:"EP3", name:"Applied Thermodynamics", year:2, phase:"Core Phase 1", semester:"S4", quarters:["Q7","Q8"], domain:"EP", ec:5, description:"Thermodynamic cycles (Carnot, Stirling, Brayton, Diesel, Rankine), heat pumps, compressors, log(p)-h / T-s / p-V diagrams, COP, and CCPP/CHP plants.", finalGrade:"(EP3T1 + EP3T2) / 2 >= 5,5", calc:{type:"avg2",inputs:[{id:"EP3T1",min:4.5},{id:"EP3T2",min:4.5}],passFinal:5.5,extraPass:["EP3P (Pass)"]}, subtests:[{ code:"MEBEP3P", short:"EP3P", name:"Applied Thermo lab", form:"Report", minReq:"EP3P = Pass", reg:"No", schedule:{Q8:"Regular",Q9:"Resit"} },{ code:"MEBEP3T1", short:"EP3T1", name:"Applied Thermo part 1", form:"Written knowledge test", minReq:"EP3T1 >= 4,5 (TER)", reg:"Yes", schedule:{Q7:"Regular",Q8:"Resit"} },{ code:"MEBEP3T2", short:"EP3T2", name:"Applied Thermo part 2", form:"Written knowledge test", minReq:"EP3T2 >= 4,5 (TER)", reg:"Yes", schedule:{Q8:"Regular",Q9:"Resit"} }], learningGoals:["Document thermodynamic states in T-s, p-V, and log(p)-h diagrams.","Evaluate Carnot, Stirling, Brayton, Diesel, and Rankine cycle efficiencies.","Analyse refrigeration/heat-pump systems (COP) and real CCPP/CHP installations."], coordinator:{name:"Heiden, van der Pieter",email:"p.vanderheiden@fontys.nl"} },
+  { id:"HE1", code:"MEBHE1", shortCode:"HE1", name:"Research Methodologies", year:2, phase:"Core Phase 1", semester:"S4", quarters:["Q7","Q8"], domain:"PP", ec:5, description:"Research methodologies and reporting standards preparing students for internship and graduation reports, including responsible AI use and IEEE referencing.", finalGrade:"HE1T", subtests:[{ code:"MEBHE1P", short:"HE1P", name:"Research Proposal", form:"Portfolio assessment", minReq:"S or G", reg:"No", schedule:{Q8:"Regular",Q9:"Resit"} },{ code:"MEBHE1T", short:"HE1T", name:"Research Execution", form:"Report", minReq:"HE1T >= 5,5", reg:"No", schedule:{Q8:"Regular",Q9:"Resit"} }], learningGoals:["Formulate research problems, main/sub-questions, and justify quantitative/qualitative methods.","Use AI responsibly in research with correct IEEE citations.","Prepare a research proposal and write a formal research report meeting graduation standards."], coordinator:{name:"Ridder, Marcel",email:"m.ridder@fontys.nl"} },
+  { id:"PM3", code:"MEDPM3", shortCode:"PM3", name:"Forming and Additive Manufacturing", year:2, phase:"Core Phase 1", semester:"S4", quarters:["Q7","Q8"], domain:"PM", ec:4, description:"Digital manufacturing integrating CAD/CAM in Siemens NX, CNC strategies, polymer & metal additive manufacturing, and metal-forming theory & labs.", finalGrade:"(PM3T1 + PM3T2) / 2", calc:{type:"avg2",inputs:[{id:"PM3T1",min:5.5},{id:"PM3T2",min:5.5}],passFinal:5.5,extraPass:["PM3P1 (S/G)","PM3P2 (S/G)"]}, subtests:[{ code:"MEDPM3P1", short:"PM3P1", name:"Forming lab", form:"Skills test", minReq:"S or G", reg:"No", schedule:{Q8:"Regular",Q9:"Resit"} },{ code:"MEDPM3P2", short:"PM3P2", name:"Additive Manufacturing lab", form:"Skills test", minReq:"S or G", reg:"No", schedule:{Q7:"Regular",Q8:"Resit"} },{ code:"MEDPM3T1", short:"PM3T1", name:"PM3 part 1 (AM)", form:"Portfolio assessment", minReq:"PM3T1 >= 5,5", reg:"No", schedule:{Q7:"Regular",Q8:"Resit"} },{ code:"MEDPM3T2", short:"PM3T2", name:"PM3 part 2 (Forming)", form:"Written knowledge test", minReq:"PM3T2 >= 5,5", reg:"Yes", schedule:{Q8:"Regular",Q9:"Resit"} }], learningGoals:["Design for AM (STL, metal AM) and apply CAD/CAM workflows in Siemens NX.","Apply forming theory (upsetting, extruding, deep drawing, ironing, rolling).","Analyse forming data, true stress-strain curves, forces, work, and power."], coordinator:{name:"Braat, Mike",email:"m.braat@fontys.nl"} },
+  { id:"PP5", code:"MEEPP5", shortCode:"PP5", name:"Project & Professionalization 5", year:2, phase:"Core Phase 1", semester:"S4", quarters:["Q7","Q8"], domain:"PP", ec:3, description:"Research & debate conclusion of professional skills, plus career orientation, internship/minor selection, resume, and LinkedIn profile.", finalGrade:"PP5T1", subtests:[{ code:"MEEPP5T1", short:"PP5T1", name:"Professionalization 5 part 1", form:"Portfolio assessment", minReq:"PP5T1 >= 5,5", reg:"No", schedule:{Q8:"Regular",Q9:"Resit"} },{ code:"MEEPP5T2", short:"PP5T2", name:"Professionalization 5 part 2", form:"Portfolio assessment", minReq:"PP5T2 = Pass", reg:"No", schedule:{Q7:"Regular",Q8:"Resit"} }], learningGoals:["Apply professional skills in research and structured debate.","Make a well-substantiated choice for internship and minor and present yourself professionally."], coordinator:{name:"Kroon, Jenny",email:"j.kroon@fontys.nl"} },
+  { id:"INTERN", code:"MEAINTERN", shortCode:"INTERN", name:"Internship", year:3, phase:"Core Phase 2", semester:"S5", quarters:["Q9","Q10"], domain:"PP", ec:30, description:"Full-semester industry placement applying mechanical engineering knowledge to real engineering projects.", finalGrade:"INTERNP", subtests:[{ code:"MEAINTERNP", short:"INTERNP", name:"Internship", form:"Portfolio assessment", minReq:"INTERNP >= 5,5", reg:"No", schedule:{} }], learningGoals:["Work professionally and independently in an engineering company.","Apply mechanical engineering knowledge to design, analysis, prototyping, testing, or manufacturing.","Collect/analyse technical data and reflect on professional development."], coordinator:{name:"Amelsvoort, van Marieke",email:"m.vanamelsvoort@fontys.nl"} },
+  { id:"MINOR", code:"MINOR", shortCode:"MINOR", name:"Freely Selectable Minor", year:3, phase:"Core Phase 2", semester:"S6", quarters:["Q11","Q12"], domain:"PP", ec:30, description:"Structured 30 EC package of courses allowing students to specialize further or broaden academic perspectives.", finalGrade:"Per chosen minor", subtests:[{ code:"MINOR", short:"MINOR", name:"Freely selectable minor", form:"N/A", minReq:"30 EC", reg:"No", schedule:{} }], learningGoals:["Defined by the specific minor chosen by the student."], coordinator:null },
+  { id:"S7", code:"S7", shortCode:"S7", name:"Specialisation Semester (3 Tracks)", year:4, phase:"Graduation Phase", semester:"S7", quarters:["Q13","Q14"], domain:"PP", ec:30, description:"Choose 1 of 3 specialisations: (1) Precision Engineering (ME7-PE), (2) Energy Technology (ME7-ET), or (3) Innovation Engineering (ME7-IE). Combines Multidisciplinary Engineering Project 7 (MEP7A, 15 EC) with mandatory and optional modules (including EAGC7 & WAI2E2BIP per TER).", finalGrade:"30 EC total", subtests:[{ code:"MEP7AP", short:"MEP7A", name:"Multidisciplinary Engineering Project 7 (15 EC)", form:"Portfolio assessment", minReq:"N ([BL-L-AL])", reg:"No", schedule:{} },{ code:"WACM10 / WACM5", short:"CM S7", name:"FEM (4 EC) · Design Principles for Precision (4 EC)", form:"Report / Portfolio", minReq:">= 5,5", reg:"Per S7", schedule:{} },{ code:"WBEP12/13/14", short:"EP S7", name:"Thermal Design (4) · Applied Energy Tech (4) · Sustainable Energy (3)", form:"Written / Report / Portfolio", minReq:">= 5,5 (Lab Pass)", reg:"Per S7", schedule:{} },{ code:"WBDG2 / WAPM13", short:"MR/PM", name:"Dynamic Behaviour High-tech (3) · Prod. & Mat. Precision (4)", form:"Report / Written", minReq:">= 5,5", reg:"Per S7", schedule:{} },{ code:"WCPI / WABI", short:"INNOV", name:"Product Innovation (4 EC) · Business Innovation (4 EC)", form:"Portfolio / Written", minReq:"SD / S & >= 5,5", reg:"Per S7", schedule:{} },{ code:"EAGC7 / WAI2E2BIP", short:"ELECT", name:"GLOW Completion (4 EC) · I2E2 Blended Intensive Program (3 EC)", form:"Interview / Assignment", minReq:">= 5,5 / Pass", reg:"No", schedule:{} }], learningGoals:["Precision Engineering (ME7-PE): MEP7A (15) + WACM10 (4) + WACM5 (4) + WBDG2 (3) + WAPM13 (4).","Energy Technology (ME7-ET): MEP7A (15) + WBEP12 (4) + WBEP13 (4) + WCEP14 (3) + 1 elective of 4 EC (WABI, WACM10, or EAGC7).","Innovation Engineering (ME7-IE): MEP7A (15) + WABI (4) + WCPI (4) + 1 elective of 4 EC + 1 elective of 3 EC (incl. WAI2E2BIP)."], coordinator:null },
+  { id:"GRAD", code:"MECGRAD", shortCode:"GRAD", name:"Graduation", year:4, phase:"Graduation Phase", semester:"S8", quarters:["Q15","Q16"], domain:"PP", ec:30, description:"Final bachelor project within a company or research environment solving a complex mechanical engineering problem. Official TER lists 1 interim examination MECGRADP (Executed work, 100%, >= 5,5).", finalGrade:"MECGRADP >= 5,5 (TER)", calc:{type:"weighted3",inputs:[{id:"GRADA (40%)",w:0.4,min:5.5},{id:"GRADB (30%)",w:0.3,min:5.5},{id:"GRADC (30%)",w:0.3,min:5.5}],passFinal:5.5}, subtests:[{ code:"MECGRADP", short:"MECGRADP", name:"Graduation Project (TER official interim exam)", form:"Executed work", minReq:">= 5,5 (TER)", reg:"No", schedule:{} }], learningGoals:["Work independently and professionally with internal and external stakeholders.","Define, analyse, and solve a complex engineering problem with validated methods.","Deliver a professional graduation report and convincingly defend the work."], coordinator:null }
+];
+
+const COORDINATORS_EN = [
+  ["MEACM2","CM2","Mechanics of Materials","Sonnemans, Peter","p.sonnemans@fontys.nl"],
+  ["MEBCM4","CM4","Machine Elements","Os, van Clif","c.vanos@fontys.nl"],
+  ["MEBCAD","CAD","CAD & Drawings","Witteman, Willem","w.witteman@fontys.nl"],
+  ["MEBCM3","CM3","Dynamics","Os, van Clif","c.vanos@fontys.nl"],
+  ["MECCM1","CM1","Statics","Sonnemans, Peter","p.sonnemans@fontys.nl"],
+  ["MEBEP22","EP22","Heat Transfer","Robers, Marloes","m.robers@fontys.nl"],
+  ["MEBEP3","EP3","Applied Thermodynamics","Heiden, van der Pieter","p.vanderheiden@fontys.nl"],
+  ["MEDEP1","EP1","Introduction Energy Theory","Heiden, van der Pieter","p.vanderheiden@fontys.nl"],
+  ["MEAMS","MS","Modelling and Simulation","Nas, Hans","h.nas@fontys.nl"],
+  ["MEDMR1","MR1","Electronics, Logic & Measurement","Nas, Hans","h.nas@fontys.nl"],
+  ["MEDMR2","MR2","Measurement & Control","Nas, Hans","h.nas@fontys.nl"],
+  ["MEBPM2","PM2","Selection of Engineering Materials & Heat Treatment","Hutten, Remco","remco.hutten@fontys.nl"],
+  ["MEDPM3","PM3","Forming and AM","Braat, Mike","m.braat@fontys.nl"],
+  ["MECPPR","PPR","Manufacturing Practical","Rutjens, Eric","e.rutjens@fontys.nl"],
+  ["MEBPM1","PM1","Fundamentals of Engineering Materials & Manufacturing","Ridder, Marcel","m.ridder@fontys.nl"],
+  ["EXPO1","EXPO1","Expo project 1","Robers, Marloes","m.robers@fontys.nl"],
+  ["EXPO2","EXPO2","Expo project 2","Robers, Marloes","m.robers@fontys.nl"],
+  ["EXPO4","EXPO4","Expo project 4","Robers, Marloes","m.robers@fontys.nl"],
+  ["MEAINTERN","INTERN","Internship","Amelsvoort, van Marieke","m.vanamelsvoort@fontys.nl"],
+  ["MEDPP2 / MEEPP2","PP2","Project & Professionalisation 2","Gerwen, van Johan","j.vangerwen@fontys.nl"],
+  ["MEBRGT","RGT","Career orientation","Statia, Melissa","m.statia@fontys.nl"],
+  ["WCHE1 / MEBHE1","HE1","Research Methodologies","Ridder, Marcel","m.ridder@fontys.nl"],
+  ["MECPP3 / MEDPP3","PP3","Project & Professionalisation 3","Gerwen, van Johan","j.vangerwen@fontys.nl"],
+  ["WEPP1 / MEEPP1","PP1","Intro project","Stroetinga, Martin","m.stroetinga@fontys.nl"],
+  ["WEPP4 / MEEPP4","PP4","Project & Professionalisation 4","Gerwen, van Johan","j.vangerwen@fontys.nl"],
+  ["WEPP5 / MEEPP5","PP5","Project & Professionalisation 5","Kroon, Jenny","j.kroon@fontys.nl"],
+  ["MEAWI4","WI4","Spatial Functions","Evers, Geert-Jan","g.evers@fontys.nl"],
+  ["MECWI1 / MEBWI1","WI1","Introduction Mathematics","Frieke, Ernie","e.frieke@fontys.nl"],
+  ["MECWI2 / MEBWI2","WI2","Advanced Mathematics","Verkruijsse, Shannon","s.verkruijsse@fontys.nl"],
+  ["MEBWI5","WI5","Linear Algebra","Blanken, Thomas","t.blanken@fontys.nl"],
+  ["MEADOE","DOE","Statistics & DoE","Kroon, Jenny","j.kroon@fontys.nl"]
+];
+
+const ORIG = {
+  nl: { courses: JSON.parse(JSON.stringify(COURSES_NL)), coordinators: JSON.parse(JSON.stringify(COORDINATORS_NL)) },
+  en: { courses: JSON.parse(JSON.stringify(COURSES_EN)), coordinators: JSON.parse(JSON.stringify(COORDINATORS_EN)) }
+};
+let DATA = JSON.parse(JSON.stringify(ORIG));
+let prog = 'nl';
+let selectedCourseId = DATA.nl.courses[0]?.id || null;
+let lastOerText = '';
+let lastOerName = '';
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function setProg(p) {
+  prog = p;
+  document.getElementById('btnProgNl').classList.toggle('active', p === 'nl');
+  document.getElementById('btnProgEn').classList.toggle('active', p === 'en');
+  document.getElementById('oerProgLabel').textContent = p === 'nl' ? 'NL · Werktuigbouwkunde (W)' : 'EN · Mechanical Engineering (ME)';
+  selectedCourseId = DATA[prog].courses[0]?.id || null;
+  renderCourseList();
+  renderCourseEditor();
+  renderCoordTable();
+  renderScheduleTab();
+  if (lastOerText) runOerCheck(lastOerText, lastOerName);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+  if (tab === 'schedule') renderScheduleTab();
+  if (tab === 'export') renderDiffSummary();
+}
+
+function isCourseModified(p, id) {
+  const cur = DATA[p].courses.find(c => c.id === id);
+  const ori = ORIG[p].courses.find(c => c.id === id);
+  return JSON.stringify(cur) !== JSON.stringify(ori);
+}
+
+function countAllChanges() {
+  let n = 0;
+  ['nl','en'].forEach(p => {
+    DATA[p].courses.forEach(c => { if (isCourseModified(p, c.id)) n++; });
+    if (JSON.stringify(DATA[p].coordinators) !== JSON.stringify(ORIG[p].coordinators)) n++;
+  });
+  document.getElementById('modCountBadge').textContent = String(n);
+  return n;
+}
+
+function renderCourseList() {
+  const q = (document.getElementById('courseSearch').value || '').toLowerCase().trim();
+  const list = DATA[prog].courses.filter(c =>
+    !q || `${c.code} ${c.shortCode} ${c.name} ${c.semester}`.toLowerCase().includes(q)
+  );
+  const el = document.getElementById('courseList');
+  el.innerHTML = list.map(c => {
+    const mod = isCourseModified(prog, c.id);
+    return `<button class="course-item ${c.id === selectedCourseId ? 'active' : ''}" onclick="selectCourse('${c.id}')">
+      <div style="min-width:0;">
+        <div style="font-weight:800; font-size:12.5px; color:var(--purple);">${c.code} <span style="font-weight:600; color:var(--muted);">(${c.semester} · ${c.ec} EC)</span></div>
+        <div style="font-size:12px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${c.name}</div>
+      </div>
+      ${mod ? '<span class="dot-mod" title="Gewijzigd"></span>' : ''}
+    </button>`;
+  }).join('');
+}
+
+function selectCourse(id) {
+  selectedCourseId = id;
+  renderCourseList();
+  renderCourseEditor();
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderCourseEditor() {
+  const c = DATA[prog].courses.find(x => x.id === selectedCourseId);
+  const wrap = document.getElementById('courseEditorWrap');
+  if (!c) { wrap.innerHTML = '<p>Selecteer links een vak.</p>'; return; }
+  const coordName = c.coordinator?.name || '';
+  const coordEmail = c.coordinator?.email || '';
+  const goalsTxt = (c.learningGoals || []).join('\n');
+
+  const subRows = (c.subtests || []).map((st, idx) => `
+    <tr>
+      <td><input type="text" value="${esc(st.code)}" onchange="updateSubtest(${idx},'code',this.value)" /></td>
+      <td><input type="text" value="${esc(st.name)}" onchange="updateSubtest(${idx},'name',this.value)" /></td>
+      <td><input type="text" value="${esc(st.form)}" onchange="updateSubtest(${idx},'form',this.value)" /></td>
+      <td><input type="text" value="${esc(st.minReq)}" onchange="updateSubtest(${idx},'minReq',this.value)" /></td>
+      <td><input type="text" value="${esc(st.reg)}" onchange="updateSubtest(${idx},'reg',this.value)" style="width:60px;" /></td>
+      <td><button class="btn" style="padding:4px 8px; color:var(--err);" onclick="removeSubtest(${idx})">&times;</button></td>
+    </tr>
+  `).join('');
+
+  wrap.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+      <div>
+        <h3 style="margin:0; color:var(--purple);">${esc(c.code)} · ${esc(c.name)}</h3>
+        <small style="color:var(--muted);">ID: ${esc(c.id)} · ${prog.toUpperCase()}</small>
+      </div>
+      ${isCourseModified(prog, c.id) ? '<span class="badge b-warn">Gewijzigd</span>' : '<span class="badge b-ok">Ongewijzigd</span>'}
+    </div>
+    <div class="grid3" style="margin-bottom:10px;">
+      <label class="fld">Officiële vakcode (OER)<input type="text" value="${esc(c.code)}" onchange="updateCourseField('code', this.value)" /></label>
+      <label class="fld">Semester<input type="text" value="${esc(c.semester)}" onchange="updateCourseField('semester', this.value)" /></label>
+      <label class="fld">Studiepunten (EC)<input type="number" value="${esc(c.ec)}" onchange="updateCourseField('ec', Number(this.value))" /></label>
+    </div>
+    <div class="grid2" style="margin-bottom:10px;">
+      <label class="fld">Vaknaam<input type="text" value="${esc(c.name)}" onchange="updateCourseField('name', this.value)" /></label>
+      <label class="fld">Eindcijfer / slaagregel<input type="text" value="${esc(c.finalGrade)}" onchange="updateCourseField('finalGrade', this.value)" /></label>
+    </div>
+    <div class="grid2" style="margin-bottom:10px;">
+      <label class="fld">Vakcoördinator (naam)<input type="text" value="${esc(coordName)}" onchange="updateCourseCoord('name', this.value)" placeholder="Achternaam, Voornaam" /></label>
+      <label class="fld">Vakcoördinator (e-mail)<input type="text" value="${esc(coordEmail)}" onchange="updateCourseCoord('email', this.value)" placeholder="naam@fontys.nl" /></label>
+    </div>
+    <label class="fld" style="margin-bottom:10px;">Korte omschrijving
+      <textarea rows="2" onchange="updateCourseField('description', this.value)">${esc(c.description)}</textarea>
+    </label>
+    <label class="fld" style="margin-bottom:14px;">Leerdoelen (één leerdoel per regel)
+      <textarea rows="6" onchange="updateLearningGoals(this.value)">${esc(goalsTxt)}</textarea>
+    </label>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <strong style="font-size:13px; color:var(--purple);">Deeltoetsen (${(c.subtests||[]).length})</strong>
+      <button class="btn" style="padding:4px 10px; font-size:12px;" onclick="addSubtest()">+ Deeltoets toevoegen</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>Code</th><th>Naam</th><th>Toetsvorm</th><th>Minimumeis</th><th>Inschr.</th><th></th></tr></thead>
+        <tbody>${subRows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function updateCourseField(field, val) {
+  const c = DATA[prog].courses.find(x => x.id === selectedCourseId);
+  if (!c) return;
+  c[field] = val;
+  countAllChanges(); renderCourseList(); renderCourseEditor();
+}
+function updateCourseCoord(field, val) {
+  const c = DATA[prog].courses.find(x => x.id === selectedCourseId);
+  if (!c) return;
+  if (!c.coordinator) c.coordinator = { name: '', email: '' };
+  c.coordinator[field] = val.trim();
+  if (!c.coordinator.name && !c.coordinator.email) c.coordinator = null;
+  countAllChanges(); renderCourseList(); renderCourseEditor();
+}
+function updateLearningGoals(txt) {
+  const c = DATA[prog].courses.find(x => x.id === selectedCourseId);
+  if (!c) return;
+  c.learningGoals = txt.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  countAllChanges(); renderCourseList(); renderCourseEditor();
+}
+function updateSubtest(idx, field, val) {
+  const c = DATA[prog].courses.find(x => x.id === selectedCourseId);
+  if (!c || !c.subtests[idx]) return;
+  c.subtests[idx][field] = val;
+  countAllChanges(); renderCourseList();
+}
+function addSubtest() {
+  const c = DATA[prog].courses.find(x => x.id === selectedCourseId);
+  if (!c) return;
+  c.subtests = c.subtests || [];
+  c.subtests.push({ code: c.code + 'T', short: c.shortCode + 'T', name: 'Nieuwe deeltoets', form: 'Schriftelijke kennistoets', minReq: '>= 5,5', reg: 'Ja', schedule: {} });
+  countAllChanges(); renderCourseEditor();
+}
+function removeSubtest(idx) {
+  const c = DATA[prog].courses.find(x => x.id === selectedCourseId);
+  if (!c) return;
+  c.subtests.splice(idx, 1);
+  countAllChanges(); renderCourseEditor();
+}
+
+// ===== TAB 2: COORDINATOREN =====
+function renderCoordTable() {
+  const q = (document.getElementById('coordSearch').value || '').toLowerCase().trim();
+  const tbody = document.getElementById('coordTableBody');
+  const rows = DATA[prog].coordinators;
+  tbody.innerHTML = rows.map((r, idx) => {
+    if (q && !r.join(' ').toLowerCase().includes(q)) return '';
+    return `<tr>
+      <td><input type="text" value="${esc(r[0])}" onchange="updateCoordCell(${idx},0,this.value)" /></td>
+      <td><input type="text" value="${esc(r[1])}" onchange="updateCoordCell(${idx},1,this.value)" style="width:72px;" /></td>
+      <td><input type="text" value="${esc(r[2])}" onchange="updateCoordCell(${idx},2,this.value)" /></td>
+      <td><input type="text" value="${esc(r[3])}" onchange="updateCoordCell(${idx},3,this.value)" /></td>
+      <td><input type="text" value="${esc(r[4])}" onchange="updateCoordCell(${idx},4,this.value)" /></td>
+      <td><button class="btn" style="padding:4px 8px; color:var(--err);" onclick="removeCoordRow(${idx})">&times;</button></td>
+    </tr>`;
+  }).join('');
+}
+function updateCoordCell(idx, col, val) {
+  DATA[prog].coordinators[idx][col] = val;
+  countAllChanges();
+}
+function addCoordRow() {
+  DATA[prog].coordinators.unshift(['NIEUW', '', 'Nieuw vak', 'Achternaam, Voornaam', 'naam@fontys.nl']);
+  countAllChanges(); renderCoordTable();
+}
+function removeCoordRow(idx) {
+  DATA[prog].coordinators.splice(idx, 1);
+  countAllChanges(); renderCoordTable();
+}
+
+// ===== TAB 3: TOETSSCHEMA (Q1-Q9) =====
+const ALL_QS = ['Q1','Q2','Q3','Q4','Q5','Q6','Q7','Q8','Q9'];
+function normSchedVal(v) {
+  if (!v) return '';
+  const s = String(v).toLowerCase();
+  if (s.includes('reg')) return prog === 'nl' ? 'Regulier' : 'Regular';
+  if (s.includes('herk') || s.includes('resit')) return prog === 'nl' ? 'Herkansing' : 'Resit';
+  if (s === '*') return '*';
+  return v;
+}
+function cycleSchedCell(courseId, subIdx, q) {
+  const c = DATA[prog].courses.find(x => x.id === courseId);
+  if (!c || !c.subtests || !c.subtests[subIdx]) return;
+  const st = c.subtests[subIdx];
+  st.schedule = st.schedule || {};
+  const regVal = prog === 'nl' ? 'Regulier' : 'Regular';
+  const resVal = prog === 'nl' ? 'Herkansing' : 'Resit';
+  const cur = normSchedVal(st.schedule[q]);
+  if (!cur) st.schedule[q] = regVal;
+  else if (cur === regVal) st.schedule[q] = resVal;
+  else if (cur === resVal) st.schedule[q] = '*';
+  else delete st.schedule[q];
+  countAllChanges();
+  renderCourseList();
+  renderScheduleTab();
+}
+function renderScheduleTab() {
+  const tbody = document.getElementById('schedTableBody');
+  const kpiWrap = document.getElementById('schedPeriodKpis');
+  if (!tbody || !kpiWrap) return;
+  const semF = document.getElementById('schedSemFilter')?.value || 'ALL';
+  const perF = document.getElementById('schedPeriodFilter')?.value || 'ALL';
+  const qSearch = (document.getElementById('schedSearch')?.value || '').toLowerCase().trim();
+
+  // Compute automatic per-period counts across all J1+J2 subtests
+  const counts = {};
+  ALL_QS.forEach(q => counts[q] = { reg: 0, res: 0, written: 0 });
+  const rows = [];
+
+  DATA[prog].courses.forEach(c => {
+    if (!['S1','S2','S3','S4'].includes(c.semester)) return;
+    (c.subtests || []).forEach((st, idx) => {
+      const sch = st.schedule || {};
+      const isWritten = /schriftelijk|written/i.test(st.form || '') || /^(ja|yes)$/i.test(st.reg || '');
+      ALL_QS.forEach(q => {
+        const v = normSchedVal(sch[q]);
+        if (!v) return;
+        if (/reg/i.test(v)) counts[q].reg++;
+        else if (/herk|resit/i.test(v)) counts[q].res++;
+        if (isWritten) counts[q].written++;
+      });
+      if (semF !== 'ALL' && c.semester !== semF) return;
+      if (perF !== 'ALL' && !sch[perF]) return;
+      if (qSearch && !`${c.code} ${c.name} ${st.code} ${st.name} ${st.form}`.toLowerCase().includes(qSearch)) return;
+
+      const cells = ALL_QS.map(q => {
+        const v = normSchedVal(sch[q]);
+        let cls = '', lbl = '—';
+        if (/reg/i.test(v)) { cls = 's-reg'; lbl = 'Reg'; }
+        else if (/herk|resit/i.test(v)) { cls = 's-res'; lbl = 'Herk'; }
+        else if (v === '*') { cls = 's-any'; lbl = '*'; }
+        return `<td class="sched-cell"><button class="sched-btn ${cls}" onclick="cycleSchedCell('${c.id}',${idx},'${q}')" title="${esc(st.code)} in ${q}: ${lbl}">${lbl}</button></td>`;
+      }).join('');
+
+      rows.push(`<tr>
+        <td><span class="badge b-info">${esc(c.semester)}</span></td>
+        <td><strong>${esc(st.code)}</strong> <span style="color:var(--muted);">(${esc(c.code)})</span><div style="font-size:11.5px; color:var(--muted);">${esc(st.name)}</div></td>
+        <td style="font-size:11.5px;">${esc(st.form || '')}${isWritten ? ' <span class="badge b-warn" style="font-size:10px;">Schriftelijk</span>' : ''}</td>
+        ${cells}
+      </tr>`);
+    });
+  });
+
+  kpiWrap.innerHTML = ALL_QS.map(q => {
+    const k = counts[q];
+    const tot = k.reg + k.res;
+    return `<div class="kpi" style="padding:9px 10px;">
+      <div class="l">${q}</div>
+      <div class="v" style="font-size:18px;">${tot} <span style="font-size:11px; font-weight:600; color:var(--muted);">toetsen</span></div>
+      <div style="font-size:11px; color:var(--muted);"><span style="color:#15803d; font-weight:700;">${k.reg} Reg</span> · <span style="color:#b80063; font-weight:700;">${k.res} Herk</span></div>
+    </div>`;
+  }).join('');
+
+  tbody.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="12" style="text-align:center; padding:18px; color:var(--muted);">Geen toetsen gevonden voor dit filter.</td></tr>';
+}
+
+// ===== SCHEDULE CSV / EXCEL IMPORT & EXPORT =====
+let pendingSchedUpdates = [];
+function downloadCurrentScheduleCsv() {
+  const lines = ['Toetscode;Vakcode;Semester;Toetsnaam;Q1;Q2;Q3;Q4;Q5;Q6;Q7;Q8;Q9'];
+  DATA[prog].courses.forEach(c => {
+    if (!['S1','S2','S3','S4'].includes(c.semester)) return;
+    (c.subtests || []).forEach(st => {
+      const sch = st.schedule || {};
+      const qs = ALL_QS.map(q => normSchedVal(sch[q]) || '');
+      lines.push([st.code, c.code, c.semester, (st.name || '').replace(/;/g, ','), ...qs].join(';'));
+    });
+  });
+  const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `toetsschema-2026-2027-${prog}.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast(`✓ toetsschema-2026-2027-${prog}.csv gedownload (direct te openen in Excel)`);
+}
+function handleSchedCsvFile(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    document.getElementById('schedImportPaste').value = String(r.result || '');
+    previewScheduleImport();
+  };
+  r.readAsText(file, 'UTF-8');
+}
+function parseSchedToken(raw) {
+  const s = String(raw || '').trim().toLowerCase();
+  if (!s || s === '-' || s === '—' || s === 'nee' || s === 'no') return '';
+  if (s === '*') return '*';
+  if (s === 'r' || s.startsWith('reg')) return prog === 'nl' ? 'Regulier' : 'Regular';
+  if (s === 'h' || s.startsWith('herk') || s.startsWith('res')) return prog === 'nl' ? 'Herkansing' : 'Resit';
+  return '';
+}
+function previewScheduleImport() {
+  const raw = (document.getElementById('schedImportPaste')?.value || '').trim();
+  const prev = document.getElementById('schedImportPreview');
+  if (!raw || !prev) return;
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const sep = lines[0].includes('\t') ? '\t' : (lines[0].includes(';') ? ';' : ',');
+  const grid = lines.map(l => l.split(sep).map(c => c.replace(/^"|"$/g, '').trim()));
+
+  // Detect Q1..Q9 column indices from header if present
+  let qColMap = {};
+  let startRow = 0;
+  const hdrUpper = grid[0].map(x => x.toUpperCase());
+  const hasHdr = hdrUpper.some(h => /^Q[1-9]$/.test(h));
+  if (hasHdr) {
+    hdrUpper.forEach((h, i) => { if (/^Q[1-9]$/.test(h)) qColMap[h] = i; });
+    startRow = 1;
+  } else {
+    ALL_QS.forEach((q, idx) => { qColMap[q] = idx + 1; });
+  }
+
+  // Build subtest lookup by code
+  const subLookup = {};
+  DATA[prog].courses.forEach(c => {
+    (c.subtests || []).forEach((st, idx) => {
+      if (st.code) subLookup[st.code.toUpperCase()] = { course: c, subIdx: idx, st };
+    });
+  });
+
+  pendingSchedUpdates = [];
+  const unknown = [];
+  for (let r = startRow; r < grid.length; r++) {
+    const row = grid[r];
+    const code = (row[0] || '').toUpperCase().trim();
+    if (!code) continue;
+    const hit = subLookup[code];
+    if (!hit) { unknown.push(code); continue; }
+    const newSch = {};
+    Object.entries(qColMap).forEach(([q, colIdx]) => {
+      if (colIdx < row.length) {
+        const val = parseSchedToken(row[colIdx]);
+        if (val) newSch[q] = val;
+      }
+    });
+    const oldSch = hit.st.schedule || {};
+    if (JSON.stringify(oldSch) !== JSON.stringify(newSch)) {
+      pendingSchedUpdates.push({ code, course: hit.course, subIdx: hit.subIdx, oldSch, newSch });
+    }
+  }
+
+  prev.innerHTML = `<div style="padding:10px 12px; border-radius:8px; background:#fff; border:1px solid var(--border); font-size:12.5px;">
+    <div><strong>Voorvertoning:</strong> <span class="badge b-ok">${pendingSchedUpdates.length} toets(en) wijzigen</span> ${unknown.length ? `<span class="badge b-warn">${unknown.length} onbekende code(s): ${esc(unknown.slice(0,8).join(', '))}</span>` : ''}</div>
+    ${pendingSchedUpdates.length ? `
+      <ul style="margin:6px 0 10px 18px; max-height:140px; overflow-y:auto;">
+        ${pendingSchedUpdates.map(u => `<li><strong>${esc(u.code)}</strong>: ${esc(Object.entries(u.newSch).map(([k,v])=>k+':'+v).join(', ') || 'leeg')}</li>`).join('')}
+      </ul>
+      <button class="btn btn-primary" onclick="applyScheduleImport()">✓ Pas ${pendingSchedUpdates.length} wijziging(en) toe</button>
+    ` : '<div style="margin-top:6px; color:var(--muted);">Geen verschillen gevonden met het huidige toetsschema.</div>'}
+  </div>`;
+}
+function applyScheduleImport() {
+  if (!pendingSchedUpdates.length) return;
+  pendingSchedUpdates.forEach(u => {
+    u.course.subtests[u.subIdx].schedule = u.newSch;
+  });
+  const n = pendingSchedUpdates.length;
+  pendingSchedUpdates = [];
+  document.getElementById('schedImportPreview').innerHTML = '';
+  countAllChanges(); renderCourseList(); renderScheduleTab();
+  showToast(`✓ ${n} toetsschema('s) bijgewerkt!`);
+}
+
+function handleImportJson(file) {
+  if (!file) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(String(r.result || '{}'));
+      if (obj.COURSES_NL) DATA.nl.courses = obj.COURSES_NL;
+      if (obj.COORDINATORS_NL) DATA.nl.coordinators = obj.COORDINATORS_NL;
+      if (obj.COURSES_EN) DATA.en.courses = obj.COURSES_EN;
+      if (obj.COORDINATORS_EN) DATA.en.coordinators = obj.COORDINATORS_EN;
+      countAllChanges(); renderCourseList(); renderCourseEditor(); renderCoordTable(); renderScheduleTab(); renderDiffSummary();
+      showToast('✓ Eerdere JSON-export ingeladen!');
+    } catch (e) { showToast('⚠ Ongeldig JSON-bestand'); }
+  };
+  r.readAsText(file, 'UTF-8');
+}
+
+// ===== TAB 3: OER / TER PDF CHECK =====
+async function handleOerPdfUpload(file) {
+  if (!file) return;
+  const st = document.getElementById('oerFileStatus');
+  st.textContent = `Bezig met inlezen van ${file.name}...`;
+  try {
+    if (typeof pdfjsLib === 'undefined') {
+      throw new Error('pdf.js kon niet geladen worden (mogelijk geen internetverbinding). Gebruik het tekstvak hieronder om tekst uit de PDF te plakken.');
+    }
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const buf = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+    let fullText = '';
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const page = await pdf.getPage(p);
+      const tc = await page.getTextContent();
+      fullText += tc.items.map(it => it.str).join(' ') + '\n';
+    }
+    st.textContent = `✓ ${file.name} ingelezen (${pdf.numPages} pagina's)`;
+    runOerCheck(fullText, file.name);
+  } catch (err) {
+    st.textContent = '⚠ ' + err.message;
+  }
+}
+
+function runOerCheck(text, sourceName) {
+  lastOerText = text || '';
+  lastOerName = sourceName || 'OER';
+  const wrap = document.getElementById('oerResultsWrap');
+  if (!lastOerText.trim()) { wrap.innerHTML = ''; return; }
+  const upper = lastOerText.toUpperCase();
+  const courses = DATA[prog].courses;
+
+  let okCnt = 0, warnCnt = 0, missCnt = 0;
+  const knownCodes = new Set();
+
+  const rowsHtml = courses.map(c => {
+    const codeU = String(c.code || '').toUpperCase().trim();
+    knownCodes.add(codeU);
+    const foundCode = codeU && upper.includes(codeU);
+    const subs = (c.subtests || []).filter(s => s.code && !s.code.includes('/') && !s.code.includes(' '));
+    let subFound = 0;
+    const missingSubs = [];
+    subs.forEach(s => {
+      const su = s.code.toUpperCase().trim();
+      knownCodes.add(su);
+      if (upper.includes(su)) subFound++; else missingSubs.push(s.code);
+    });
+
+    // Check if EC number appears near the course code in OER text
+    let ecNote = '—';
+    if (foundCode) {
+      const idx = upper.indexOf(codeU);
+      const snippet = lastOerText.slice(Math.max(0, idx - 40), Math.min(lastOerText.length, idx + 160));
+      const ecRegex = new RegExp(`\\b${c.ec}\\b`);
+      ecNote = ecRegex.test(snippet) ? `✓ ${c.ec} EC gevonden nabij code` : `⚠ ${c.ec} EC niet direct naast code`;
+    }
+
+    let badge = '';
+    if (foundCode && missingSubs.length === 0) { okCnt++; badge = '<span class="badge b-ok">✓ Komt overeen</span>'; }
+    else if (foundCode) { warnCnt++; badge = `<span class="badge b-warn">⚠ ${missingSubs.length} deeltoets(en) niet gevonden</span>`; }
+    else { missCnt++; badge = '<span class="badge b-err">✗ Vakcode niet in PDF</span>'; }
+
+    return `<tr>
+      <td><strong>${esc(c.code)}</strong></td>
+      <td>${esc(c.name)}</td>
+      <td>${c.ec} EC<div style="font-size:11px; color:var(--muted);">${ecNote}</div></td>
+      <td>${subFound}/${subs.length}${missingSubs.length ? `<div style="font-size:11px; color:var(--warn);">Mist: ${esc(missingSubs.join(', '))}</div>` : ''}</td>
+      <td>${badge}</td>
+      <td><button class="btn" style="padding:4px 9px; font-size:11.5px;" onclick="selectCourse('${c.id}'); switchTab('courses');">Bewerk →</button></td>
+    </tr>`;
+  }).join('');
+
+  // Detect potential NEW course codes in PDF not in study guide
+  const codePattern = prog === 'nl' ? /\bW[A-F][A-Z]{2,5}\d{0,2}\b/g : /\bME[A-F][A-Z]{2,5}\d{0,2}\b/g;
+  const pdfMatches = Array.from(new Set(upper.match(codePattern) || []));
+  const newCodes = pdfMatches.filter(cd => !knownCodes.has(cd) && !Array.from(knownCodes).some(k => cd.startsWith(k)));
+
+  wrap.innerHTML = `
+    <div class="kpi-row">
+      <div class="kpi"><div class="l">Bron</div><div class="v" style="font-size:15px;">${esc(lastOerName)}</div></div>
+      <div class="kpi"><div class="l">Volledig gevonden</div><div class="v" style="color:var(--ok);">${okCnt} / ${courses.length}</div></div>
+      <div class="kpi"><div class="l">Deeltoets afwijking</div><div class="v" style="color:var(--warn);">${warnCnt}</div></div>
+      <div class="kpi"><div class="l">Vakcode niet in PDF</div><div class="v" style="color:var(--err);">${missCnt}</div></div>
+    </div>
+    ${newCodes.length ? `<div style="padding:10px 14px; border-radius:10px; background:rgba(102,51,102,0.08); border:1px solid var(--border); margin-bottom:14px; font-size:12.5px;">
+      <strong>Mogelijke nieuwe/onbekende codes in deze OER-PDF (${newCodes.length}):</strong> ${esc(newCodes.slice(0, 35).join(', '))}${newCodes.length > 35 ? ' ...' : ''}
+    </div>` : ''}
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>Vakcode</th><th>Vaknaam</th><th>EC-check</th><th>Deeltoetsen</th><th>Status</th><th></th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ===== TAB 4: EXPORT & DIFF =====
+function buildDiffLines() {
+  const lines = [];
+  ['nl','en'].forEach(p => {
+    const lbl = p.toUpperCase();
+    DATA[p].courses.forEach(c => {
+      const o = ORIG[p].courses.find(x => x.id === c.id);
+      if (JSON.stringify(c) !== JSON.stringify(o)) {
+        const changed = [];
+        ['code','name','ec','semester','finalGrade','description','coordinator','learningGoals','subtests'].forEach(k => {
+          if (JSON.stringify(c[k]) !== JSON.stringify(o?.[k])) changed.push(k);
+        });
+        lines.push(`[${lbl}] Vak ${c.code} (${c.name}) gewijzigd: ${changed.join(', ')}`);
+      }
+    });
+    if (JSON.stringify(DATA[p].coordinators) !== JSON.stringify(ORIG[p].coordinators)) {
+      lines.push(`[${lbl}] Coördinatorentabel gewijzigd (${DATA[p].coordinators.length} rijen)`);
+    }
+  });
+  return lines;
+}
+
+function renderDiffSummary() {
+  const lines = buildDiffLines();
+  const wrap = document.getElementById('diffSummaryWrap');
+  if (!lines.length) {
+    wrap.innerHTML = '<div style="padding:14px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border); color:var(--muted); font-size:13px;">Er zijn nog geen wijzigingen aangebracht ten opzichte van de huidige studiegids.</div>';
+    return;
+  }
+  wrap.innerHTML = `<div style="padding:14px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border);">
+    <strong style="color:var(--purple); font-size:13.5px;">Overzicht van ${lines.length} wijziging(en):</strong>
+    <ul style="margin:8px 0 0 18px; font-size:13px; line-height:1.6;">${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
+  </div>`;
+}
+
+function downloadExportJson() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    studyYear: '2026-2027',
+    changesSummary: buildDiffLines(),
+    COURSES_NL: DATA.nl.courses,
+    COORDINATORS_NL: DATA.nl.coordinators,
+    COURSES_EN: DATA.en.courses,
+    COORDINATORS_EN: DATA.en.coordinators
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'studiegids-2026-2027-wijzigingen.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('✓ studiegids-2026-2027-wijzigingen.json gedownload!');
+}
+
+function copyDiffSummary() {
+  const lines = buildDiffLines();
+  const txt = lines.length ? 'Wijzigingen voor Studiegids 2026-2027:\n- ' + lines.join('\n- ') : 'Geen wijzigingen.';
+  navigator.clipboard?.writeText(txt).then(() => showToast('✓ Samenvatting gekopieerd naar klembord!'));
+}
+
+function resetAllEdits() {
+  if (!confirm('Alle aangebrachte wijzigingen terugzetten naar de huidige studiegids?')) return;
+  DATA = JSON.parse(JSON.stringify(ORIG));
+  countAllChanges(); renderCourseList(); renderCourseEditor(); renderCoordTable(); renderDiffSummary();
+  showToast('↺ Alle wijzigingen gereset');
+}
+
+// Init
+renderCourseList();
+renderCourseEditor();
+renderCoordTable();
+countAllChanges();
+</script>
+</body>
+</html>
